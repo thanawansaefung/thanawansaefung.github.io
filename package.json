@@ -1,0 +1,11 @@
+{
+  "name": "thanawan-saefung-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio site of Thanawan Saefung. Plain HTML, CSS and JavaScript, built with a small Node script.",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --serve"
+  }
+}
