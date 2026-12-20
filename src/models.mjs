@@ -1,43 +1,86 @@
 // The HTML for each working model. The behaviour is in src/assets/js/<name>.js.
 
-const g = (inner) =>
-  `<svg viewBox="0 0 72 48" width="72" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+import { margin } from "./content.mjs";
 
-// Small drawings shown next to each project on the home page.
-export const glyphs = {
-  orders: g(
-    `<path d="M8 8v32"/><rect x="8" y="12" width="12" height="9" fill="currentColor"/><rect x="8" y="27" width="52" height="9" fill="currentColor"/>`
-  ),
-  packing: g(
-    `<path d="M36 6 14 17v18l22 11 22-11V17z"/><path d="M14 17l22 11 22-11M36 28v18"/><path d="M25 22.5 47 11.5M25 22.5v18" stroke-width="1.5"/>`
-  ),
-  scanner: g(
-    `<path d="M8 14V8h8M56 8h8v6M64 34v6h-8M16 40H8v-6"/><path d="M18 20h36M18 28h22" stroke-width="3"/>`
-  ),
-  planner: g(
-    `<rect x="8" y="6" width="56" height="36"/><path d="M8 16h56M22 6v36M36 6v36M50 6v36" stroke-width="1.2"/><rect x="24" y="19" width="10" height="9" fill="currentColor"/><rect x="52" y="27" width="10" height="12" fill="currentColor"/>`
-  ),
-  fitting: g(
-    `<path d="M8 42h58"/><path d="M12 42V30h8v12M20 42V16h8v26M28 42V22h8v20M36 42V30h8v12M44 42v-6h8v6" stroke-width="1.5"/><path d="M10 38C18 4 28 8 36 24s16 15 28 16"/>`
-  ),
-  replications: g(
-    `<path d="M10 16h52M10 11v10M62 11v10"/><circle cx="24" cy="16" r="2.5" fill="currentColor"/><circle cx="38" cy="16" r="2.5" fill="currentColor"/><circle cx="47" cy="16" r="2.5" fill="currentColor"/><path d="M28 34h14M28 29v10M42 29v10"/><circle cx="35" cy="34" r="2.5" fill="currentColor"/>`
-  ),
-};
+const esc = (s) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/*
+  Margin multiples chart, drawn on the server so it shows in full without JavaScript.
+  Linear axis from 0 to 50x. margin.js grows the bars once when the chart comes into view
+  and adds the tooltips. Reduced motion shows the final frame straight away.
+*/
+export function marginChart(id) {
+  const X0 = 44, X1 = 516, Y0 = 34, Y1 = 262, MAX = 50;
+  const n = margin.months.length, bw = (X1 - X0) / n, w = 42;
+  const y = (v) => Y1 - (v / MAX) * (Y1 - Y0);
+  const cx = (i) => X0 + bw * (i + 0.5);
+  const parts = [];
+
+  for (let t = 0; t <= MAX; t += 10) {
+    parts.push(`<path class="m-grid" d="M${X0} ${y(t)}H${X1}"/>`);
+    parts.push(`<text class="m-yt" x="${X0 - 8}" y="${y(t) + 4.5}" text-anchor="end">${t === 0 ? "0" : t + "x"}</text>`);
+  }
+  parts.push(`<path class="m-ref" d="M${X0} ${y(1).toFixed(2)}H${X1}"/>`);
+  parts.push(`<text class="m-reft" x="${X1 + 6}" y="${(y(1) + 4).toFixed(2)}">1x</text>`);
+
+  margin.months.forEach((m, i) => {
+    const top = y(m.value), h = Y1 - top, x = cx(i) - w / 2;
+    const say = `${m.full}, ${m.floor ? "at least " : ""}${m.value} times the average month before I joined, ${m.phase}`;
+    const tip = `${m.full} · ${m.label} · ${m.phase}`;
+    const cap = m.floor
+      ? `<path class="m-cap" d="M${x + 0.75} ${top.toFixed(2)}V${(top - 10).toFixed(2)}H${(x + w - 0.75).toFixed(2)}V${top.toFixed(2)}"/>`
+      : "";
+    parts.push(`<g class="m-bar${m.floor ? " is-last" : ""}" tabindex="0" role="img" aria-label="${esc(say)}" data-tip="${esc(tip)}" style="--i:${i}">` +
+      `<title>${esc(tip)}</title>` +
+      `<rect class="m-hit" x="${(cx(i) - bw / 2 + 3).toFixed(2)}" y="${Y0 - 26}" width="${(bw - 6).toFixed(2)}" height="${Y1 - Y0 + 40}" rx="3"/>` +
+      `<rect class="m-fill" x="${x.toFixed(2)}" y="${top.toFixed(2)}" width="${w}" height="${h.toFixed(2)}"/>` + cap +
+      `<text class="m-val" x="${cx(i).toFixed(2)}" y="${(top - (m.floor ? 16 : 8)).toFixed(2)}" text-anchor="middle">${esc(m.label)}</text>` +
+      `</g>`);
+    parts.push(`<text class="m-mon" x="${cx(i).toFixed(2)}" y="${Y1 + 24}" text-anchor="middle">${esc(m.short)}</text>`);
+  });
+  parts.push(`<path class="m-axis" d="M${X0} ${Y1}H${X1}"/>`);
+
+  margin.phases.forEach((ph) => {
+    const a = X0 + bw * ph.from + 8, b = X0 + bw * (ph.to + 1) - 8;
+    parts.push(`<path class="m-phase-line" d="M${a.toFixed(2)} ${Y1 + 34}v7H${b.toFixed(2)}v-7"/>`);
+    parts.push(`<text class="m-phase" x="${((a + b) / 2).toFixed(2)}" y="${Y1 + 62}" text-anchor="middle">${esc(ph.label)}</text>`);
+  });
+
+  const rows = margin.months
+    .map((m) => `<tr><th scope="row">${esc(m.full)}</th><td>${esc(m.label)}</td><td>${esc(m.phase)}</td></tr>`)
+    .join("");
+
+  return `<div class="mchart" id="${id}" data-anim="wait">
+            <svg class="mchart-svg" viewBox="0 0 560 340" role="group" aria-label="Bar chart of monthly margin for the Thailand region as a multiple of the average month before I joined. The same numbers are in the table that follows.">
+              ${parts.join("\n              ")}
+            </svg>
+            <div class="mtip" aria-hidden="true" hidden></div>
+            <div class="sr-only"><table>
+              <caption>${esc(margin.title)}. ${esc(margin.sub)}.</caption>
+              <thead><tr><th scope="col">Month</th><th scope="col">Multiple</th><th scope="col">Role</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table></div>
+          </div>`;
+}
 
 export const models = {
-  orders: () => `    <figure class="model" aria-labelledby="m-title">
+  margin: () => `    <div class="ba-block">
+      <p class="ba-title">Orders from the client, before and after the training</p>
+      <p class="ba"><span class="sr-only">Before the training, </span><span class="ba-num"><b>1 or 2</b> a fortnight</span><span class="ba-arrow" aria-hidden="true"></span><span class="sr-only">and after the training, </span><span class="ba-num is-after"><b>5 or 6</b> a week</span></p>
+    </div>
+    <figure class="model" aria-labelledby="m-title">
       <div class="model-top">
-        <h2 id="m-title">Purchase orders before and after the training</h2>
-        <div class="seg" id="orders-unit" role="group" aria-label="Unit">
-          <button type="button" data-unit="fortnight" aria-pressed="true">Per fortnight</button>
-          <button type="button" data-unit="week" aria-pressed="false">Per week</button>
+        <div>
+          <h2 id="m-title">${esc(margin.title)}</h2>
+          <p class="model-sub">${esc(margin.sub)}</p>
         </div>
+        <button class="btn btn-quiet" id="m-replay" type="button" hidden>Play it again</button>
       </div>
       <div class="sheet pad">
-        <svg id="orders-svg" viewBox="0 0 560 210" role="img" aria-label="Bar chart of purchase orders before and after the training."></svg>
+        ${marginChart("m-case")}
       </div>
-      <figcaption class="model-note"><span class="note-text" id="orders-note">The lighter end of each bar shows the range.</span></figcaption>
+      <figcaption class="model-note"><span class="note-text">${esc(margin.note)} Point at a bar or tab to it to see the month and my role.</span></figcaption>
     </figure>`,
 
   packing: () => `    <figure class="model" aria-labelledby="m-title">
@@ -81,7 +124,7 @@ export const models = {
         </div>
       </div>
       <div class="readout-line" aria-live="polite">
-        <p id="scan-say">Raw frame. The carton is moving and the text is blurred.</p>
+        <p id="scan-say">Raw frame. The item is moving and the text is blurred.</p>
         <p class="scan-out">Batch number read <output id="scan-out">not yet</output></p>
       </div>
       <figcaption class="model-note"><span class="note-text">An illustration of the idea. It does not run the real pipeline and the batch number is made up.</span></figcaption>
@@ -141,6 +184,6 @@ export const models = {
         <div><dt>One station at stage 2</dt><dd id="rep-a">0</dd></div>
         <div><dt>Two stations at stage 2</dt><dd id="rep-b">0</dd></div>
       </dl>
-      <figcaption class="model-note"><span class="note-text">Each dot is the average wait from one simulated 8-hour day of a two-stage queue, after a 1-hour warm-up. The bar is the 95% confidence interval. It narrows as you add replications. The inputs are made up and are not project data.</span></figcaption>
+      <figcaption class="model-note"><span class="note-text">Each dot is the average wait from one simulated 12-hour day of a two-stage queue, after a 1-hour warm-up. The bar is the 95% confidence interval. It narrows as you add replications. The inputs are made up and are not project data.</span></figcaption>
     </figure>`,
 };

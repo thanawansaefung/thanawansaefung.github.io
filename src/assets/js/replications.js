@@ -1,5 +1,5 @@
 /*
-  Output analysis model. Each replication simulates one 8-hour day of a two-stage
+  Output analysis model. Each replication simulates a 1-hour warm-up and then one 12-hour day of a two-stage
   queue and reports the average time a job spent waiting. The first hour is a
   warm-up and is thrown away. Two scenarios are compared: one or two stations at
   stage 2. All inputs are made up. Times are in minutes.
@@ -10,7 +10,7 @@
   var out = { n: document.getElementById('rep-n'), a: document.getElementById('rep-a'), b: document.getElementById('rep-b') };
   var more = document.getElementById('rep-more');
 
-  var DAY = 480, WARM_UP = 60;
+  var DAY = 780, WARM_UP = 60;               // 1-hour warm-up, then a 12-hour day
   var MEAN = { arrive: 1.0, s1: 1.2, s2: 0.9 };    // stage 1 always has two stations
   var MAX = 30;
   // t values for a 95% confidence interval, by degrees of freedom (1 to 29)

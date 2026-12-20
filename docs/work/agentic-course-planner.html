@@ -5,18 +5,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic course planner. Thanawan Saefung</title>
-<meta name="description" content="A hackathon build. You type a request in plain English and the planner works your timetable around it.">
+<meta name="description" content="A hackathon build. You type what you need in plain English and the planner works your timetable around it.">
 <link rel="canonical" href="https://thanawansaefung.github.io/work/agentic-course-planner.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Agentic course planner. Thanawan Saefung">
-<meta property="og:description" content="A hackathon build. You type a request in plain English and the planner works your timetable around it.">
+<meta property="og:description" content="A hackathon build. You type what you need in plain English and the planner works your timetable around it.">
 <meta property="og:url" content="https://thanawansaefung.github.io/work/agentic-course-planner.html">
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,46 +27,53 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
     <div class="nav-links">
-      <a class="navlink" href="../index.html#featured">Featured</a>
-      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#work">Projects</a>
       <a class="navlink" href="../index.html#experience">Experience</a>
       <a class="navlink" href="../index.html#skills">Skills</a>
-      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+      <a class="navlink" href="../index.html#contact">Contact</a>
     </div>
+    <a class="btn btn-line nav-mail" href="mailto:thanawans.2003@gmail.com">Email me</a>
   </nav>
 </header>
 
 <main id="main">
-  <div class="wrap case-top">
-    <p class="back"><a href="../index.html#work">All work</a></p>
-    <h1>A course planner that takes plain requests</h1>
-    <p class="case-summary">A hackathon build. You type a request in plain English and the planner works your timetable around it.</p>
-    <dl class="title-block">
-      <div><dt>Where</dt><dd>SimplifyNext Agentic AI Hackathon 2025</dd></div>
-      <div><dt>When</dt><dd>Oct 2025</dd></div>
-      <div><dt>Role</dt><dd>Project Leader and Full-stack Developer</dd></div>
-      <div><dt>Status</dt><dd>Done</dd></div>
-      <div class="wide"><dt>Tools</dt><dd>Python, AWS Bedrock, Claude 3.5 Sonnet, RAG, Streamlit, JSON</dd></div>
-    </dl>
+  <div class="case-head">
+    <div class="wrap case-top">
+      <p class="back"><a href="../index.html#work">All projects</a></p>
+      <div class="case-title">
+        <div class="case-ico"><svg class="ico ico-grid" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="40" height="40" rx="1"/><path class="soft" d="M21.3 8v40M34.7 8v40M8 21.3h40M8 34.7h40"/><rect x="9.5" y="9.5" width="10.3" height="10.3" fill="currentColor" stroke="none" opacity="0.18"/><rect x="22.8" y="22.8" width="10.4" height="10.4" fill="#fff"/><g class="a-hatch"><path d="M23 28.5 28.5 23M23 33 33 23M28 33 33 28"/></g><rect class="ac a-slide" x="36.2" y="22.8" width="10.3" height="10.4" fill="#fff"/></svg></div>
+        <h1>A course planner you can just type to</h1>
+      </div>
+      <p class="case-summary">A hackathon build. You type what you need in plain English and the planner works your timetable around it.</p>
+      <p class="callout"><span class="callout-label">Result</span><span class="callout-text">The planner takes a free-text request, checks it against real module data and resolves the timetable clashes.</span></p>
+      <dl class="title-block">
+        <div><dt>Where</dt><dd>SimplifyNext Agentic AI Hackathon</dd></div>
+        <div><dt>When</dt><dd>Oct 2025</dd></div>
+        <div><dt>Role</dt><dd>Project Leader and Full-stack Developer</dd></div>
+        <div><dt>Status</dt><dd>Done</dd></div>
+        <div class="wide"><dt>Tools</dt><dd>Python, AWS Bedrock, Claude 3.5 Sonnet, RAG, Streamlit, JSON</dd></div>
+      </dl>
+    </div>
   </div>
 
   <div class="wrap case-body">
     <section class="case-sec">
-      <h2>Problem</h2>
+      <h2>The question</h2>
       <div class="prose">
-        <p>Fitting modules around class slots and your own commitments takes a lot of trial and error. We wanted a planner you could just tell what you need.</p>
+        <p>Fitting modules around class slots and your own plans takes a lot of trial and error. We wanted a planner you could just tell what you need.</p>
       </div>
     </section>
     <section class="case-sec">
       <h2>What I did</h2>
       <div class="prose">
-        <ul class="did"><li>Led the team.</li><li>Built a modular Python backend and an agentic workflow using Claude 3.5 Sonnet through AWS Bedrock.</li><li>Built a retrieval-augmented generation (RAG) pipeline over JSON module data, so the planner works from real module information.</li><li>Built a Streamlit interface that takes free-text requests such as &quot;I have CCA from 5 to 7 pm&quot; and resolves the timetable conflicts.</li></ul>
+        <ul class="did"><li>Led the team.</li><li>Built a modular Python backend and an agentic workflow using Claude 3.5 Sonnet through AWS Bedrock.</li><li>Built a retrieval-augmented generation (RAG) pipeline over JSON module data, so the planner answers from real module information.</li><li>Built a Streamlit app that takes free-text requests such as &quot;I have CCA from 5 to 7 pm&quot; and resolves the timetable clashes.</li></ul>
       </div>
     </section>
     <section class="case-sec">
       <h2>Result</h2>
       <div class="prose">
-        <p class="result">We finished a working planner within the hackathon. I earned the AWS Agentic AI Hackathon Certification from SimplifyNext.</p>
+        <p class="result">The planner takes a free-text request, checks it against real module data and resolves the timetable clashes.</p>
+        <p>I received the AWS Agentic AI Hackathon Certification from SimplifyNext.</p>
       </div>
     </section>
   </div>
@@ -86,16 +96,18 @@
     </figure>
   </div>
 
-  <div class="wrap next">
-    <p>Next project</p>
-    <a href="sepsis-patient-flow.html">Sepsis patient flow in a hospital emergency department</a>
+  <div class="wrap">
+    <div class="next">
+      <p>Next project</p>
+      <a href="3d-packing-tool.html">A 3D packing tool for container loading</a>
+    </div>
   </div>
 </main>
 
 <section id="contact" class="band" aria-labelledby="contact-title">
     <div class="wrap band-inner">
       <div class="band-text">
-        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <h2 id="contact-title">Hiring for operations, analytics or engineering in 2027?</h2>
         <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
       </div>
       <div class="band-links">
@@ -108,7 +120,7 @@
     </div>
   </section>
 <footer class="wrap site-foot">
-  <span>Thanawan Saefung · Singapore</span>
+  <span>Thanawan Saefung, Singapore</span>
   <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>

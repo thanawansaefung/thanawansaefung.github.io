@@ -5,18 +5,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sepsis patient flow. Thanawan Saefung</title>
-<meta name="description" content="A year-long NUS Systems Design Project with a public healthcare group in Singapore. I am assigned to the process design and modeling.">
+<meta name="description" content="A year-long NUS Systems Design Project with a public healthcare group in Singapore. The goal is to find the bottlenecks in how sepsis patients move through the emergency department and improve the flow.">
 <link rel="canonical" href="https://thanawansaefung.github.io/work/sepsis-patient-flow.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sepsis patient flow. Thanawan Saefung">
-<meta property="og:description" content="A year-long NUS Systems Design Project with a public healthcare group in Singapore. I am assigned to the process design and modeling.">
+<meta property="og:description" content="A year-long NUS Systems Design Project with a public healthcare group in Singapore. The goal is to find the bottlenecks in how sepsis patients move through the emergency department and improve the flow.">
 <meta property="og:url" content="https://thanawansaefung.github.io/work/sepsis-patient-flow.html">
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,46 +27,52 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
     <div class="nav-links">
-      <a class="navlink" href="../index.html#featured">Featured</a>
-      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#work">Projects</a>
       <a class="navlink" href="../index.html#experience">Experience</a>
       <a class="navlink" href="../index.html#skills">Skills</a>
-      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+      <a class="navlink" href="../index.html#contact">Contact</a>
     </div>
+    <a class="btn btn-line nav-mail" href="mailto:thanawans.2003@gmail.com">Email me</a>
   </nav>
 </header>
 
 <main id="main">
-  <div class="wrap case-top">
-    <p class="back"><a href="../index.html#work">All work</a></p>
-    <h1>Sepsis patient flow in a hospital emergency department</h1>
-    <p class="case-summary">A year-long NUS Systems Design Project with a public healthcare group in Singapore. I am assigned to the process design and modeling.</p>
-    <dl class="title-block">
-      <div><dt>Where</dt><dd>NUS Systems Design Project</dd></div>
-      <div><dt>When</dt><dd>Aug 2026 to present</dd></div>
-      <div><dt>Role</dt><dd>Assigned to process design and modeling of emergency department operations</dd></div>
-      <div><dt>Status</dt><dd>In progress</dd></div>
-      <div class="wide"><dt>Tools</dt><dd>Process modeling, Input analysis, Simulation</dd></div>
-    </dl>
+  <div class="case-head">
+    <div class="wrap case-top">
+      <p class="back"><a href="../index.html#work">All projects</a></p>
+      <div class="case-title">
+        <div class="case-ico"><svg class="ico ico-flow" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 40 20 18 36 34"/><path class="dash-open" d="M36 34 47 15"/><circle cx="9" cy="40" r="4.5" fill="#fff"/><circle cx="20" cy="18" r="4.5" fill="#fff"/><circle cx="36" cy="34" r="4.5" fill="#fff"/><circle class="dash-open" cx="47" cy="15" r="4.5" fill="#fff"/><circle class="ac-fill a-flow" cx="36" cy="34" r="2.8" stroke="none"/></svg></div>
+        <h1>Modeling sepsis patient flow in an emergency department</h1>
+      </div>
+      <p class="case-summary">A year-long NUS Systems Design Project with a public healthcare group in Singapore. The goal is to find the bottlenecks in how sepsis patients move through the emergency department and improve the flow.</p>
+      <p class="callout is-progress"><span class="callout-label">Where it stands</span><span class="callout-text">In progress. The groundwork and the input analysis are done. The process design comes next.</span></p>
+      <dl class="title-block">
+        <div><dt>Where</dt><dd>NUS Systems Design Project</dd></div>
+        <div><dt>When</dt><dd>Aug 2026 to present</dd></div>
+        <div><dt>Role</dt><dd>Assigned to the process design and modeling of emergency department operations</dd></div>
+        <div><dt>Status</dt><dd><span class="badge">In progress</span></dd></div>
+        <div class="wide"><dt>Tools</dt><dd>Process modeling, Input analysis, Distribution fitting, Simulation</dd></div>
+      </dl>
+    </div>
   </div>
 
   <div class="wrap case-body">
     <section class="case-sec">
-      <h2>Problem</h2>
+      <h2>The question</h2>
       <div class="prose">
-        <p>The project looks at how sepsis patients move through an emergency department. The aim is to find the bottlenecks and improve the flow.</p>
+        <p>The project models how sepsis patients move through an emergency department. The aim is to find the bottlenecks and improve the flow.</p>
       </div>
     </section>
     <section class="case-sec">
       <h2>Done so far</h2>
       <div class="prose">
-        <ul class="did"><li>Literature review.</li><li>Review of sepsis clinical guidelines.</li><li>On-site observation of the emergency department workflow.</li><li>Selecting the relevant data from large hospital datasets.</li><li>Input analysis for the simulation, fitting distributions to the data.</li></ul>
+        <ul class="did"><li>A literature review.</li><li>A review of the sepsis clinical guidelines.</li><li>On-site observation of the emergency department workflow.</li><li>A site visit to learn how the hospital's data is structured.</li><li>Selecting the relevant data from large hospital datasets.</li><li>Input analysis for the simulation, fitting distributions to the data.</li></ul>
       </div>
     </section>
     <section class="case-sec">
-      <h2>Not done yet</h2>
+      <h2>Next</h2>
       <div class="prose">
-        <p>The process design itself. The team is still working out the solution, so there is no result to report yet.</p>
+        <p>The process design itself. I am assigned to it, and the team is still discussing the solution.</p>
       </div>
     </section>
   </div>
@@ -92,16 +101,18 @@
     </figure>
   </div>
 
-  <div class="wrap next">
-    <p>Next project</p>
-    <a href="printing-queue-simulation.html">Queues at self-service printing stations</a>
+  <div class="wrap">
+    <div class="next">
+      <p>Next project</p>
+      <a href="printing-queue-simulation.html">Finding the bottleneck at self-service printing stations</a>
+    </div>
   </div>
 </main>
 
 <section id="contact" class="band" aria-labelledby="contact-title">
     <div class="wrap band-inner">
       <div class="band-text">
-        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <h2 id="contact-title">Hiring for operations, analytics or engineering in 2027?</h2>
         <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
       </div>
       <div class="band-links">
@@ -114,7 +125,7 @@
     </div>
   </section>
 <footer class="wrap site-foot">
-  <span>Thanawan Saefung · Singapore</span>
+  <span>Thanawan Saefung, Singapore</span>
   <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>

@@ -4,19 +4,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Client order recovery. Thanawan Saefung</title>
-<meta name="description" content="Orders from a logistics client in Thailand were falling. I traced the cause in the data and ran the training that fixed it.">
+<title>Client order recovery and margin growth. Thanawan Saefung</title>
+<meta name="description" content="A logistics client in Thailand was ordering less. I found out why and trained their staff. Later I ran procurement for the region and negotiated a recurring order the client asked for.">
 <link rel="canonical" href="https://thanawansaefung.github.io/work/client-order-recovery.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Client order recovery. Thanawan Saefung">
-<meta property="og:description" content="Orders from a logistics client in Thailand were falling. I traced the cause in the data and ran the training that fixed it.">
+<meta property="og:title" content="Client order recovery and margin growth. Thanawan Saefung">
+<meta property="og:description" content="A logistics client in Thailand was ordering less. I found out why and trained their staff. Later I ran procurement for the region and negotiated a recurring order the client asked for.">
 <meta property="og:url" content="https://thanawansaefung.github.io/work/client-order-recovery.html">
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,83 +27,135 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
     <div class="nav-links">
-      <a class="navlink" href="../index.html#featured">Featured</a>
-      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#work">Projects</a>
       <a class="navlink" href="../index.html#experience">Experience</a>
       <a class="navlink" href="../index.html#skills">Skills</a>
-      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+      <a class="navlink" href="../index.html#contact">Contact</a>
     </div>
+    <a class="btn btn-line nav-mail" href="mailto:thanawans.2003@gmail.com">Email me</a>
   </nav>
 </header>
 
 <main id="main">
-  <div class="wrap case-top">
-    <p class="back"><a href="../index.html#work">All work</a></p>
-    <h1>Why a client's orders fell and what brought them back</h1>
-    <p class="case-summary">Orders from a logistics client in Thailand were falling. I traced the cause in the data and ran the training that fixed it.</p>
-    <dl class="title-block">
-      <div><dt>Where</dt><dd>SourceSage Technologies, Singapore</dd></div>
-      <div><dt>When</dt><dd>May 2026 to Jul 2026</dd></div>
-      <div><dt>Role</dt><dd>Operations Intern</dd></div>
-      <div><dt>Status</dt><dd>Done</dd></div>
-      <div class="wide"><dt>Tools</dt><dd>Python, Jupyter, Procurement operations, Thai and English</dd></div>
-    </dl>
+  <div class="case-head">
+    <div class="wrap case-top">
+      <p class="back"><a href="../index.html#work">All projects</a></p>
+      <div class="case-title">
+        <div class="case-ico"><svg class="ico ico-bars" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 47h46"/><rect class="a-grow ink-fill" style="--i:0" x="8" y="44.65" width="4.5" height="1.60" stroke="none"/><rect class="a-grow ink-fill" style="--i:1" x="15" y="44.65" width="4.5" height="1.60" stroke="none"/><rect class="a-grow ink-fill" style="--i:2" x="22" y="42.71" width="4.5" height="3.54" stroke="none"/><rect class="a-grow ink-fill" style="--i:3" x="29" y="44.58" width="4.5" height="1.67" stroke="none"/><rect class="a-grow ink-fill" style="--i:4" x="36" y="24.95" width="4.5" height="21.30" stroke="none"/><rect class="a-grow ac-fill" style="--i:5" x="43" y="12.25" width="4.5" height="34.00" stroke="none"/></svg></div>
+        <h1>Why a client's orders fell, and how the region's margin grew</h1>
+      </div>
+      <p class="case-summary">A logistics client in Thailand was ordering less. I found out why and trained their staff. Later I ran procurement for the region and negotiated a recurring order the client asked for.</p>
+      <p class="callout"><span class="callout-label">Result</span><span class="callout-text">Monthly margin for the region grew to about 49 times its average before I joined.</span></p>
+      <dl class="title-block">
+        <div><dt>Where</dt><dd>SourceSage Technologies, Singapore</dd></div>
+        <div><dt>When</dt><dd>May 2026 to Dec 2026</dd></div>
+        <div><dt>Role</dt><dd>Operations Intern, then Person-in-Charge, Thailand Operations</dd></div>
+        <div><dt>Status</dt><dd>Done</dd></div>
+        <div class="wide"><dt>Tools</dt><dd>Python, Jupyter notebooks</dd></div>
+      </dl>
+    </div>
   </div>
 
   <div class="wrap case-body">
     <section class="case-sec">
-      <h2>Problem</h2>
+      <h2>The problem</h2>
       <div class="prose">
-        <p>Order volume from the Thailand region was declining. The main client there was a logistics company.</p>
+        <p>Orders from the Thailand region were falling. The main client there was a logistics company.</p>
       </div>
     </section>
     <section class="case-sec">
-      <h2>What I did</h2>
+      <h2>What I found</h2>
       <div class="prose">
-        <ul class="did"><li>Analyzed the order data in Python using Jupyter notebooks.</li><li>Found the root cause. The client treated SourceSage as one more supplier and kept asking for quotations. They were not using it as a platform for their long-tail purchases.</li><li>Led a training session for more than 80 of the client's staff on how the platform brings e-commerce and marketplace suppliers into one place.</li><li>Translated the 26-slide training script from Thai to English.</li></ul>
+        <p>I analyzed the order and revenue data in Python, in Jupyter notebooks. The cause was how the client saw us. They treated SourceSage as one more supplier and kept asking for quotes. They were not using it as a platform for their many small purchases.</p>
       </div>
     </section>
     <section class="case-sec">
-      <h2>Result</h2>
+      <h2>The training</h2>
       <div class="prose">
-        <p class="result">Purchase orders went from 1 to 2 per fortnight to 5 to 6 per week after the session.</p>
+        <ul class="did"><li>Led a training session for more than 80 of the client's staff. It showed how the platform brings e-commerce and marketplace suppliers into one place.</li><li>Translated the 26-slide training script from Thai to English.</li></ul>
+        <p class="result">Orders went from 1 or 2 a fortnight to 5 or 6 a week after the session.</p>
       </div>
     </section>
     <section class="case-sec">
-      <h2>After the internship</h2>
+      <h2>Recurring order and running the region</h2>
       <div class="prose">
-        <p>I stayed on as Person-in-Charge for Thailand operations until December 2026. I ran procurement for the region from start to finish. That meant processing purchase orders, sourcing quotations and handling supplier and client communication in Thai and English.</p>
-        <p>I also researched futures and physical prices and prepared bi-weekly reports for the company's price reporting business.</p>
+        <ul class="did"><li>The client asked for a recurring order from one of our suppliers. I negotiated it with the supplier and set up the procurement process for it.</li><li>From August I was Person-in-Charge for Thailand operations. I ran procurement for the region end to end. That meant processing purchase orders, sourcing quotations and handling supplier and client communication in Thai and English.</li><li>I also prepared bi-weekly reports on futures and physical prices for the company's price reporting business.</li></ul>
       </div>
     </section>
   </div>
 
   <div class="wrap case-model">
+    <div class="ba-block">
+      <p class="ba-title">Orders from the client, before and after the training</p>
+      <p class="ba"><span class="sr-only">Before the training, </span><span class="ba-num"><b>1 or 2</b> a fortnight</span><span class="ba-arrow" aria-hidden="true"></span><span class="sr-only">and after the training, </span><span class="ba-num is-after"><b>5 or 6</b> a week</span></p>
+    </div>
     <figure class="model" aria-labelledby="m-title">
       <div class="model-top">
-        <h2 id="m-title">Purchase orders before and after the training</h2>
-        <div class="seg" id="orders-unit" role="group" aria-label="Unit">
-          <button type="button" data-unit="fortnight" aria-pressed="true">Per fortnight</button>
-          <button type="button" data-unit="week" aria-pressed="false">Per week</button>
+        <div>
+          <h2 id="m-title">Monthly margin, Thailand region</h2>
+          <p class="model-sub">As a multiple of the average month before I joined</p>
         </div>
+        <button class="btn btn-quiet" id="m-replay" type="button" hidden>Play it again</button>
       </div>
       <div class="sheet pad">
-        <svg id="orders-svg" viewBox="0 0 560 210" role="img" aria-label="Bar chart of purchase orders before and after the training."></svg>
+        <div class="mchart" id="m-case" data-anim="wait">
+            <svg class="mchart-svg" viewBox="0 0 560 340" role="group" aria-label="Bar chart of monthly margin for the Thailand region as a multiple of the average month before I joined. The same numbers are in the table that follows.">
+              <path class="m-grid" d="M44 262H516"/>
+              <text class="m-yt" x="36" y="266.5" text-anchor="end">0</text>
+              <path class="m-grid" d="M44 216.4H516"/>
+              <text class="m-yt" x="36" y="220.9" text-anchor="end">10x</text>
+              <path class="m-grid" d="M44 170.8H516"/>
+              <text class="m-yt" x="36" y="175.3" text-anchor="end">20x</text>
+              <path class="m-grid" d="M44 125.20000000000002H516"/>
+              <text class="m-yt" x="36" y="129.70000000000002" text-anchor="end">30x</text>
+              <path class="m-grid" d="M44 79.6H516"/>
+              <text class="m-yt" x="36" y="84.1" text-anchor="end">40x</text>
+              <path class="m-grid" d="M44 34H516"/>
+              <text class="m-yt" x="36" y="38.5" text-anchor="end">50x</text>
+              <path class="m-ref" d="M44 257.44H516"/>
+              <text class="m-reft" x="522" y="261.44">1x</text>
+              <g class="m-bar" tabindex="0" role="img" aria-label="May 2026, 1.1 times the average month before I joined, Operations Intern" data-tip="May 2026 · 1.1x · Operations Intern" style="--i:0"><title>May 2026 · 1.1x · Operations Intern</title><rect class="m-hit" x="47.00" y="8" width="72.67" height="268" rx="3"/><rect class="m-fill" x="62.33" y="256.98" width="42" height="5.02"/><text class="m-val" x="83.33" y="248.98" text-anchor="middle">1.1x</text></g>
+              <text class="m-mon" x="83.33" y="286" text-anchor="middle">May</text>
+              <g class="m-bar" tabindex="0" role="img" aria-label="Jun 2026, 1.2 times the average month before I joined, Operations Intern" data-tip="Jun 2026 · 1.2x · Operations Intern" style="--i:1"><title>Jun 2026 · 1.2x · Operations Intern</title><rect class="m-hit" x="125.67" y="8" width="72.67" height="268" rx="3"/><rect class="m-fill" x="141.00" y="256.53" width="42" height="5.47"/><text class="m-val" x="162.00" y="248.53" text-anchor="middle">1.2x</text></g>
+              <text class="m-mon" x="162.00" y="286" text-anchor="middle">Jun</text>
+              <g class="m-bar" tabindex="0" role="img" aria-label="Jul 2026, 5.1 times the average month before I joined, Operations Intern" data-tip="Jul 2026 · 5.1x · Operations Intern" style="--i:2"><title>Jul 2026 · 5.1x · Operations Intern</title><rect class="m-hit" x="204.33" y="8" width="72.67" height="268" rx="3"/><rect class="m-fill" x="219.67" y="238.74" width="42" height="23.26"/><text class="m-val" x="240.67" y="230.74" text-anchor="middle">5.1x</text></g>
+              <text class="m-mon" x="240.67" y="286" text-anchor="middle">Jul</text>
+              <g class="m-bar" tabindex="0" role="img" aria-label="Aug 2026, 2.4 times the average month before I joined, Person-in-Charge" data-tip="Aug 2026 · 2.4x · Person-in-Charge" style="--i:3"><title>Aug 2026 · 2.4x · Person-in-Charge</title><rect class="m-hit" x="283.00" y="8" width="72.67" height="268" rx="3"/><rect class="m-fill" x="298.33" y="251.06" width="42" height="10.94"/><text class="m-val" x="319.33" y="243.06" text-anchor="middle">2.4x</text></g>
+              <text class="m-mon" x="319.33" y="286" text-anchor="middle">Aug</text>
+              <g class="m-bar" tabindex="0" role="img" aria-label="Sep 2026, 30.7 times the average month before I joined, Person-in-Charge" data-tip="Sep 2026 · 30.7x · Person-in-Charge" style="--i:4"><title>Sep 2026 · 30.7x · Person-in-Charge</title><rect class="m-hit" x="361.67" y="8" width="72.67" height="268" rx="3"/><rect class="m-fill" x="377.00" y="122.01" width="42" height="139.99"/><text class="m-val" x="398.00" y="114.01" text-anchor="middle">30.7x</text></g>
+              <text class="m-mon" x="398.00" y="286" text-anchor="middle">Sep</text>
+              <g class="m-bar is-last" tabindex="0" role="img" aria-label="Oct 2026, at least 49 times the average month before I joined, Person-in-Charge" data-tip="Oct 2026 · 49x+ · Person-in-Charge" style="--i:5"><title>Oct 2026 · 49x+ · Person-in-Charge</title><rect class="m-hit" x="440.33" y="8" width="72.67" height="268" rx="3"/><rect class="m-fill" x="455.67" y="38.56" width="42" height="223.44"/><path class="m-cap" d="M456.4166666666667 38.56V28.56H496.92V38.56"/><text class="m-val" x="476.67" y="22.56" text-anchor="middle">49x+</text></g>
+              <text class="m-mon" x="476.67" y="286" text-anchor="middle">Oct</text>
+              <path class="m-axis" d="M44 262H516"/>
+              <path class="m-phase-line" d="M52.00 296v7H272.00v-7"/>
+              <text class="m-phase" x="162.00" y="324" text-anchor="middle">Intern</text>
+              <path class="m-phase-line" d="M288.00 296v7H508.00v-7"/>
+              <text class="m-phase" x="398.00" y="324" text-anchor="middle">Person-in-Charge</text>
+            </svg>
+            <div class="mtip" aria-hidden="true" hidden></div>
+            <div class="sr-only"><table>
+              <caption>Monthly margin, Thailand region. As a multiple of the average month before I joined.</caption>
+              <thead><tr><th scope="col">Month</th><th scope="col">Multiple</th><th scope="col">Role</th></tr></thead>
+              <tbody><tr><th scope="row">May 2026</th><td>1.1x</td><td>Operations Intern</td></tr><tr><th scope="row">Jun 2026</th><td>1.2x</td><td>Operations Intern</td></tr><tr><th scope="row">Jul 2026</th><td>5.1x</td><td>Operations Intern</td></tr><tr><th scope="row">Aug 2026</th><td>2.4x</td><td>Person-in-Charge</td></tr><tr><th scope="row">Sep 2026</th><td>30.7x</td><td>Person-in-Charge</td></tr><tr><th scope="row">Oct 2026</th><td>49x+</td><td>Person-in-Charge</td></tr></tbody>
+            </table></div>
+          </div>
       </div>
-      <figcaption class="model-note"><span class="note-text" id="orders-note">The lighter end of each bar shows the range.</span></figcaption>
+      <figcaption class="model-note"><span class="note-text">Each bar is that month's margin as a multiple of the region's average month from Oct 2025 to Apr 2026, before I joined. The starting base was small. Amounts are kept private. October is a minimum. Point at a bar or tab to it to see the month and my role.</span></figcaption>
     </figure>
   </div>
 
-  <div class="wrap next">
-    <p>Next project</p>
-    <a href="3d-packing-tool.html">A 3D packing tool for a logistics company</a>
+  <div class="wrap">
+    <div class="next">
+      <p>Next project</p>
+      <a href="agentic-course-planner.html">A course planner you can just type to</a>
+    </div>
   </div>
 </main>
 
 <section id="contact" class="band" aria-labelledby="contact-title">
     <div class="wrap band-inner">
       <div class="band-text">
-        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <h2 id="contact-title">Hiring for operations, analytics or engineering in 2027?</h2>
         <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
       </div>
       <div class="band-links">
@@ -113,10 +168,10 @@
     </div>
   </section>
 <footer class="wrap site-foot">
-  <span>Thanawan Saefung · Singapore</span>
+  <span>Thanawan Saefung, Singapore</span>
   <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>
-<script src="../assets/js/orders.js" defer></script>
+<script src="../assets/js/margin.js" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
   var timer = null;
 
   var STEPS = [
-    'Raw frame. The carton is moving and the text is blurred.',
+    'Raw frame. The item is moving and the text is blurred.',
     'Stabilize. The frame is steadied.',
     'Enhance. The text is made clearer.',
     'Read. The OCR engine reads each character.'

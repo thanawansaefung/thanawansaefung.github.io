@@ -5,18 +5,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Printing queue simulation. Thanawan Saefung</title>
-<meta name="description" content="A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim.">
+<meta name="description" content="A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim from our own observations.">
 <link rel="canonical" href="https://thanawansaefung.github.io/work/printing-queue-simulation.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Printing queue simulation. Thanawan Saefung">
-<meta property="og:description" content="A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim.">
+<meta property="og:description" content="A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim from our own observations.">
 <meta property="og:url" content="https://thanawansaefung.github.io/work/printing-queue-simulation.html">
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,54 +27,60 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
     <div class="nav-links">
-      <a class="navlink" href="../index.html#featured">Featured</a>
-      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#work">Projects</a>
       <a class="navlink" href="../index.html#experience">Experience</a>
       <a class="navlink" href="../index.html#skills">Skills</a>
-      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+      <a class="navlink" href="../index.html#contact">Contact</a>
     </div>
+    <a class="btn btn-line nav-mail" href="mailto:thanawans.2003@gmail.com">Email me</a>
   </nav>
 </header>
 
 <main id="main">
-  <div class="wrap case-top">
-    <p class="back"><a href="../index.html#work">All work</a></p>
-    <h1>Queues at self-service printing stations</h1>
-    <p class="case-summary">A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim.</p>
-    <dl class="title-block">
-      <div><dt>Where</dt><dd>NUS Simulation module group project</dd></div>
-      <div><dt>When</dt><dd>Aug 2026 to Nov 2026</dd></div>
-      <div><dt>Role</dt><dd>Simulation Analyst. I built and ran the model</dd></div>
-      <div><dt>Status</dt><dd>Done</dd></div>
-      <div class="wide"><dt>Tools</dt><dd>FlexSim, Discrete-event simulation, Statistics</dd></div>
-    </dl>
+  <div class="case-head">
+    <div class="wrap case-top">
+      <p class="back"><a href="../index.html#work">All projects</a></p>
+      <div class="case-title">
+        <div class="case-ico"><svg class="ico ico-queue" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 45h52" class="soft"/><g class="a-queue"><circle cx="3.5" cy="32" r="2.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="32" r="2.2" fill="currentColor" stroke="none"/><circle cx="13.5" cy="32" r="2.2" fill="currentColor" stroke="none"/><circle cx="18.5" cy="32" r="2.2" fill="currentColor" stroke="none"/></g><rect class="ac" x="22.5" y="18" width="12.5" height="23" rx="1.5" fill="#E2F0EA" stroke-width="2"/><rect x="38.5" y="22" width="6" height="19" rx="1"/><rect x="47.5" y="22" width="6" height="19" rx="1"/><circle class="a-pass" cx="28.75" cy="32" r="2" fill="currentColor" stroke="none"/></svg></div>
+        <h1>Finding the bottleneck at self-service printing stations</h1>
+      </div>
+      <p class="case-summary">A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim from our own observations.</p>
+      <p class="callout"><span class="callout-label">Result</span><span class="callout-text">In the model, a second upload station cut the average upload wait from about 44 s to about 2 s.</span></p>
+      <dl class="title-block">
+        <div><dt>Where</dt><dd>NUS Simulation module group project</dd></div>
+        <div><dt>When</dt><dd>Aug 2026 to Nov 2026</dd></div>
+        <div><dt>Role</dt><dd>Simulation Analyst. I built and ran the FlexSim model and did the input and output analysis</dd></div>
+        <div><dt>Status</dt><dd>Done</dd></div>
+        <div class="wide"><dt>Tools</dt><dd>FlexSim, Discrete-event simulation, Input and output analysis, Statistics</dd></div>
+      </dl>
+    </div>
   </div>
 
   <div class="wrap case-body">
     <section class="case-sec">
-      <h2>Problem</h2>
+      <h2>The question</h2>
       <div class="prose">
-        <p>Students queue to use self-service printing stations. The project models the stations to find where students wait and what would cut that wait.</p>
+        <p>Students queue to use the self-service printing stations. We wanted to know where they wait and which step holds them up.</p>
       </div>
     </section>
     <section class="case-sec">
       <h2>The model</h2>
       <div class="prose">
-        <p>Each station has an upload step, then a payment step, then a printer. One floor has a single station. The other has two, and students join the shorter queue.</p>
-        <p>From the observation data I classified students as proactive or hesitant. A hesitant student waits for the previous person to finish paying before starting to upload. Of 25 students we could classify, 64% were proactive and 36% hesitant, and the model includes both.</p>
+        <p>Each station has an upload step, then a payment step, then a shared printer queue. One floor has a single station. The other has two, and students join the shorter queue.</p>
+        <p>From the observation data I sorted students into two types. A proactive student starts uploading before the person ahead has paid. A hesitant student waits until they have. Of 25 students we could classify, 64% were proactive and 36% hesitant, and the model includes both.</p>
       </div>
     </section>
     <section class="case-sec">
       <h2>What I did</h2>
       <div class="prose">
-        <ul class="did"><li>Built and ran the model in FlexSim.</li><li>Fitted distributions to the observed arrival and service times, keeping fits with a p-value above 0.05, a finite mean and no meaningful chance of negative times.</li><li>Ran scenarios in the FlexSim Experimenter with 30 replications each, a one-hour warm-up and a 12-hour day.</li><li>Presented the input analysis, the model and the results.</li></ul>
+        <ul class="did"><li>Built and ran the model in FlexSim, including the student behavior and the model assumptions.</li><li>Fitted distributions to the observed arrival, upload, payment and printing times. I kept the best fit with a p-value above 0.05, a finite mean and no real chance of negative times.</li><li>Ran scenarios in the FlexSim Experimenter with 30 replications each, a one-hour warm-up and a 12-hour day, and reported 95% confidence intervals.</li><li>Found and fixed a parameter error that had stopped the Experimenter from adding stations.</li><li>Presented the input analysis, the model and the results.</li></ul>
       </div>
     </section>
     <section class="case-sec">
       <h2>Result</h2>
       <div class="prose">
-        <p class="result">On one floor the upload station was the bottleneck. A second upload station cut the average upload wait from about 44 s to about 2 s.</p>
-        <p>Adding payment stations alone made almost no difference.</p>
+        <p class="result">The upload station was the bottleneck. In the model, a second upload station cut the average upload wait from about 44 s to about 2 s.</p>
+        <p>Extra payment stations alone barely changed it. In the scenario with two upload and two payment stations, the longest wait of the day fell from about 9 minutes to under 1 minute. The scenarios covered one floor.</p>
       </div>
     </section>
   </div>
@@ -93,20 +102,22 @@
         <div><dt>One station at stage 2</dt><dd id="rep-a">0</dd></div>
         <div><dt>Two stations at stage 2</dt><dd id="rep-b">0</dd></div>
       </dl>
-      <figcaption class="model-note"><span class="note-text">Each dot is the average wait from one simulated 8-hour day of a two-stage queue, after a 1-hour warm-up. The bar is the 95% confidence interval. It narrows as you add replications. The inputs are made up and are not project data.</span></figcaption>
+      <figcaption class="model-note"><span class="note-text">Each dot is the average wait from one simulated 12-hour day of a two-stage queue, after a 1-hour warm-up. The bar is the 95% confidence interval. It narrows as you add replications. The inputs are made up and are not project data.</span></figcaption>
     </figure>
   </div>
 
-  <div class="wrap next">
-    <p>Next project</p>
-    <a href="client-order-recovery.html">Why a client's orders fell and what brought them back</a>
+  <div class="wrap">
+    <div class="next">
+      <p>Next project</p>
+      <a href="client-order-recovery.html">Why a client's orders fell, and how the region's margin grew</a>
+    </div>
   </div>
 </main>
 
 <section id="contact" class="band" aria-labelledby="contact-title">
     <div class="wrap band-inner">
       <div class="band-text">
-        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <h2 id="contact-title">Hiring for operations, analytics or engineering in 2027?</h2>
         <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
       </div>
       <div class="band-links">
@@ -119,7 +130,7 @@
     </div>
   </section>
 <footer class="wrap site-foot">
-  <span>Thanawan Saefung · Singapore</span>
+  <span>Thanawan Saefung, Singapore</span>
   <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>

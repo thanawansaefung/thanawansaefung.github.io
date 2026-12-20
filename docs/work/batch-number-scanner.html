@@ -5,18 +5,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Batch number scanner. Thanawan Saefung</title>
-<meta name="description" content="Some inventory had no barcode and was counted by hand. I built a scanner that reads the batch number from video.">
+<meta name="description" content="Some inventory had no barcode and was counted by hand. I built a prototype scanner that reads the batch number from video.">
 <link rel="canonical" href="https://thanawansaefung.github.io/work/batch-number-scanner.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Batch number scanner. Thanawan Saefung">
-<meta property="og:description" content="Some inventory had no barcode and was counted by hand. I built a scanner that reads the batch number from video.">
+<meta property="og:description" content="Some inventory had no barcode and was counted by hand. I built a prototype scanner that reads the batch number from video.">
 <meta property="og:url" content="https://thanawansaefung.github.io/work/batch-number-scanner.html">
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,47 +27,53 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
     <div class="nav-links">
-      <a class="navlink" href="../index.html#featured">Featured</a>
-      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#work">Projects</a>
       <a class="navlink" href="../index.html#experience">Experience</a>
       <a class="navlink" href="../index.html#skills">Skills</a>
-      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+      <a class="navlink" href="../index.html#contact">Contact</a>
     </div>
+    <a class="btn btn-line nav-mail" href="mailto:thanawans.2003@gmail.com">Email me</a>
   </nav>
 </header>
 
 <main id="main">
-  <div class="wrap case-top">
-    <p class="back"><a href="../index.html#work">All work</a></p>
-    <h1>Reading batch numbers where there is no barcode</h1>
-    <p class="case-summary">Some inventory had no barcode and was counted by hand. I built a scanner that reads the batch number from video.</p>
-    <dl class="title-block">
-      <div><dt>Where</dt><dd>Bolloré Logistics, Singapore</dd></div>
-      <div><dt>When</dt><dd>Sep 2023 to Feb 2024</dd></div>
-      <div><dt>Role</dt><dd>Digital Innovation Intern. Developer on this project</dd></div>
-      <div><dt>Status</dt><dd>Prototype</dd></div>
-      <div class="wide"><dt>Tools</dt><dd>Python, OpenCV, PyTorch, EasyOCR</dd></div>
-    </dl>
+  <div class="case-head">
+    <div class="wrap case-top">
+      <p class="back"><a href="../index.html#work">All projects</a></p>
+      <div class="case-title">
+        <div class="case-ico"><svg class="ico ico-scan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16v-6h6M43 10h6v6M49 40v6h-6M13 46H7v-6"/><rect x="13" y="19" width="30" height="18" rx="1"/><path class="a-blur" style="--i:0" d="M18 24v8" stroke-width="4" opacity="0"/><path class="a-sharp" style="--i:0" d="M18 24v8"/><path class="a-blur" style="--i:1" d="M22 24h4v4h-4v4h4" stroke-width="4" opacity="0"/><path class="a-sharp" style="--i:1" d="M22 24h4v4h-4v4h4"/><path class="a-blur" style="--i:2" d="M30 24v4h4M34 24v8" stroke-width="4" opacity="0"/><path class="a-sharp" style="--i:2" d="M30 24v4h4M34 24v8"/><path class="a-blur" style="--i:3" d="M38 24h-2v8h2" stroke-width="4" opacity="0"/><path class="a-sharp" style="--i:3" d="M38 24h-2v8h2"/><path class="ac a-scan" d="M46 14v28"/></svg></div>
+        <h1>Reading batch numbers where there is no barcode</h1>
+      </div>
+      <p class="case-summary">Some inventory had no barcode and was counted by hand. I built a prototype scanner that reads the batch number from video.</p>
+      <p class="callout"><span class="callout-label">Result</span><span class="callout-text">A prototype built to automate a manual counting step in inbound logistics.</span></p>
+      <dl class="title-block">
+        <div><dt>Where</dt><dd>Bolloré Logistics, Singapore</dd></div>
+        <div><dt>When</dt><dd>Sep 2023 to Feb 2024</dd></div>
+        <div><dt>Role</dt><dd>Digital Innovation Intern. Developer on this project</dd></div>
+        <div><dt>Status</dt><dd>Prototype</dd></div>
+        <div class="wide"><dt>Tools</dt><dd>Python, OpenCV, PyTorch, EasyOCR</dd></div>
+      </dl>
+    </div>
   </div>
 
   <div class="wrap case-body">
     <section class="case-sec">
-      <h2>Problem</h2>
+      <h2>The problem</h2>
       <div class="prose">
-        <p>Some inventory had no barcode or other label a machine could read. It was counted by hand.</p>
+        <p>Some inventory had no barcode or other label a machine could read, so a counting step in inbound logistics was done by hand.</p>
       </div>
     </section>
     <section class="case-sec">
       <h2>What I did</h2>
       <div class="prose">
-        <ul class="did"><li>Came up with the idea and built the scanner.</li><li>Tested several OCR engines against each other, then built a custom approach that worked on warehouse footage.</li><li>Built an OpenCV pipeline that steadies and cleans up each video frame, so the text can be read even when the footage is blurry or the carton is moving.</li></ul>
+        <ul class="did"><li>Came up with the idea and built the scanner.</li><li>Tested several OCR engines against each other, then built a custom approach that worked in warehouse conditions.</li><li>Built an OpenCV pipeline that steadies and cleans up each video frame, so the text can be read even when the video is blurry or the item is moving.</li></ul>
       </div>
     </section>
     <section class="case-sec">
       <h2>Result</h2>
       <div class="prose">
-        <p class="result">The scanner automated a manual counting step in inbound logistics.</p>
-        <p>I presented the prototype to senior management at B. Lab.</p>
+        <p class="result">A prototype built to automate a manual counting step in inbound logistics.</p>
+        <p>I presented the prototype to senior management.</p>
       </div>
     </section>
   </div>
@@ -92,23 +101,25 @@
         </div>
       </div>
       <div class="readout-line" aria-live="polite">
-        <p id="scan-say">Raw frame. The carton is moving and the text is blurred.</p>
+        <p id="scan-say">Raw frame. The item is moving and the text is blurred.</p>
         <p class="scan-out">Batch number read <output id="scan-out">not yet</output></p>
       </div>
       <figcaption class="model-note"><span class="note-text">An illustration of the idea. It does not run the real pipeline and the batch number is made up.</span></figcaption>
     </figure>
   </div>
 
-  <div class="wrap next">
-    <p>Next project</p>
-    <a href="agentic-course-planner.html">A course planner that takes plain requests</a>
+  <div class="wrap">
+    <div class="next">
+      <p>Next project</p>
+      <a href="sepsis-patient-flow.html">Modeling sepsis patient flow in an emergency department</a>
+    </div>
   </div>
 </main>
 
 <section id="contact" class="band" aria-labelledby="contact-title">
     <div class="wrap band-inner">
       <div class="band-text">
-        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <h2 id="contact-title">Hiring for operations, analytics or engineering in 2027?</h2>
         <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
       </div>
       <div class="band-links">
@@ -121,7 +132,7 @@
     </div>
   </section>
 <footer class="wrap site-foot">
-  <span>Thanawan Saefung · Singapore</span>
+  <span>Thanawan Saefung, Singapore</span>
   <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>
