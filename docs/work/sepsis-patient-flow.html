@@ -14,22 +14,23 @@
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/kanit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/sarabun-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
-  <div class="wrap">
+  <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
-    <nav class="site-nav" aria-label="Sections">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#skills">Skills</a>
-      <a href="../index.html#contact">Contact</a>
-    </nav>
-  </div>
+    <div class="nav-links">
+      <a class="navlink" href="../index.html#featured">Featured</a>
+      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#experience">Experience</a>
+      <a class="navlink" href="../index.html#skills">Skills</a>
+      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+    </div>
+  </nav>
 </header>
 
 <main id="main">
@@ -46,7 +47,28 @@
     </dl>
   </div>
 
-  <div class="wrap">
+  <div class="wrap case-body">
+    <section class="case-sec">
+      <h2>Problem</h2>
+      <div class="prose">
+        <p>The project looks at how sepsis patients move through an emergency department. The aim is to find the bottlenecks and improve the flow.</p>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>Done so far</h2>
+      <div class="prose">
+        <ul class="did"><li>Literature review.</li><li>Review of sepsis clinical guidelines.</li><li>On-site observation of the emergency department workflow.</li><li>Selecting the relevant data from large hospital datasets.</li><li>Input analysis for the simulation, fitting distributions to the data.</li></ul>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>Not done yet</h2>
+      <div class="prose">
+        <p>The process design itself. The team is still working out the solution, so there is no result to report yet.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap case-model">
     <figure class="model" aria-labelledby="m-title">
       <div class="model-top">
         <h2 id="m-title">Input analysis. Which curve fits the data?</h2>
@@ -70,38 +92,30 @@
     </figure>
   </div>
 
-  <div class="bands wrap">
-    <section class="band">
-      <h2>Problem</h2>
-      <div class="band-body prose">
-        <p>The project looks at how sepsis patients move through an emergency department. The aim is to find the bottlenecks and improve the flow.</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2>Done so far</h2>
-      <div class="band-body prose">
-        <ul class="did"><li>Literature review.</li><li>Review of sepsis clinical guidelines.</li><li>On-site observation of the emergency department workflow.</li><li>Selecting the relevant data from large hospital datasets.</li><li>Input analysis for the simulation, fitting distributions to the data.</li></ul>
-      </div>
-    </section>
-    <section class="band">
-      <h2>Not done yet</h2>
-      <div class="band-body prose">
-        <p>The process design itself. The team is still working out the solution, so there is no result to report yet.</p>
-      </div>
-    </section>
-  </div>
-
   <div class="wrap next">
     <p>Next project</p>
     <a href="printing-queue-simulation.html">Queues at self-service printing stations</a>
   </div>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Thanawan Saefung, Singapore.</p>
-    <p>Built with plain HTML, CSS and JavaScript.</p>
-  </div>
+<section id="contact" class="band" aria-labelledby="contact-title">
+    <div class="wrap band-inner">
+      <div class="band-text">
+        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="band-links">
+        <a class="btn btn-white" href="mailto:thanawans.2003@gmail.com">thanawans.2003@gmail.com</a>
+        <div class="band-sub">
+          <a href="https://www.linkedin.com/in/thanawansaefung">linkedin.com/in/thanawansaefung</a>
+          <a href="https://github.com/thanawansaefung">github.com/thanawansaefung</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="wrap site-foot">
+  <span>Thanawan Saefung · Singapore</span>
+  <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>
 <script src="../assets/js/fitting.js" defer></script>

@@ -5,48 +5,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Printing queue simulation. Thanawan Saefung</title>
-<meta name="description" content="A discrete-event simulation of self-service printing stations at a university library, built in FlexSim.">
+<meta name="description" content="A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim.">
 <link rel="canonical" href="https://thanawansaefung.github.io/work/printing-queue-simulation.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Printing queue simulation. Thanawan Saefung">
-<meta property="og:description" content="A discrete-event simulation of self-service printing stations at a university library, built in FlexSim.">
+<meta property="og:description" content="A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim.">
 <meta property="og:url" content="https://thanawansaefung.github.io/work/printing-queue-simulation.html">
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/kanit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/sarabun-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
-  <div class="wrap">
+  <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
-    <nav class="site-nav" aria-label="Sections">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#skills">Skills</a>
-      <a href="../index.html#contact">Contact</a>
-    </nav>
-  </div>
+    <div class="nav-links">
+      <a class="navlink" href="../index.html#featured">Featured</a>
+      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#experience">Experience</a>
+      <a class="navlink" href="../index.html#skills">Skills</a>
+      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+    </div>
+  </nav>
 </header>
 
 <main id="main">
   <div class="wrap case-top">
     <p class="back"><a href="../index.html#work">All work</a></p>
     <h1>Queues at self-service printing stations</h1>
-    <p class="case-summary">A discrete-event simulation of self-service printing stations at a university library, built in FlexSim.</p>
+    <p class="case-summary">A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim.</p>
     <dl class="title-block">
       <div><dt>Where</dt><dd>NUS Simulation module group project</dd></div>
-      <div><dt>When</dt><dd>Aug 2026 to present</dd></div>
-      <div><dt>Role</dt><dd>Simulation Analyst. I cover the limitations and impact of the model</dd></div>
-      <div><dt>Status</dt><dd>In progress</dd></div>
+      <div><dt>When</dt><dd>Aug 2026 to Nov 2026</dd></div>
+      <div><dt>Role</dt><dd>Simulation Analyst. I built and ran the model</dd></div>
+      <div><dt>Status</dt><dd>Done</dd></div>
       <div class="wide"><dt>Tools</dt><dd>FlexSim, Discrete-event simulation, Statistics</dd></div>
     </dl>
   </div>
 
-  <div class="wrap">
+  <div class="wrap case-body">
+    <section class="case-sec">
+      <h2>Problem</h2>
+      <div class="prose">
+        <p>Students queue to use self-service printing stations. The project models the stations to find where students wait and what would cut that wait.</p>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>The model</h2>
+      <div class="prose">
+        <p>Each station has an upload step, then a payment step, then a printer. One floor has a single station. The other has two, and students join the shorter queue.</p>
+        <p>From the observation data I classified students as proactive or hesitant. A hesitant student waits for the previous person to finish paying before starting to upload. Of 25 students we could classify, 64% were proactive and 36% hesitant, and the model includes both.</p>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>What I did</h2>
+      <div class="prose">
+        <ul class="did"><li>Built and ran the model in FlexSim.</li><li>Fitted distributions to the observed arrival and service times, keeping fits with a p-value above 0.05, a finite mean and no meaningful chance of negative times.</li><li>Ran scenarios in the FlexSim Experimenter with 30 replications each, a one-hour warm-up and a 12-hour day.</li><li>Presented the input analysis, the model and the results.</li></ul>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>Result</h2>
+      <div class="prose">
+        <p class="result">On one floor the upload station was the bottleneck. A second upload station cut the average upload wait from about 44 s to about 2 s.</p>
+        <p>Adding payment stations alone made almost no difference.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap case-model">
     <figure class="model" aria-labelledby="m-title">
       <div class="model-top">
         <h2 id="m-title">Output analysis. One run is not an answer.</h2>
@@ -67,44 +97,30 @@
     </figure>
   </div>
 
-  <div class="bands wrap">
-    <section class="band">
-      <h2>Problem</h2>
-      <div class="band-body prose">
-        <p>Students queue to use self-service printing stations. The project models the stations as a queueing system.</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2>The model</h2>
-      <div class="band-body prose">
-        <p>The system is a two-stage queue. Stage one is login and upload. Stage two is payment and print. The model at the top of the home page has the same structure.</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2>Methods</h2>
-      <div class="band-body prose">
-        <ul class="did"><li>Input analysis with distribution fitting and goodness-of-fit tests.</li><li>Output analysis with replications, a warm-up period and confidence intervals.</li></ul>
-      </div>
-    </section>
-    <section class="band">
-      <h2>Where it stands</h2>
-      <div class="band-body prose">
-        <p>The project is still running, so there is no result to report yet.</p>
-      </div>
-    </section>
-  </div>
-
   <div class="wrap next">
     <p>Next project</p>
     <a href="client-order-recovery.html">Why a client's orders fell and what brought them back</a>
   </div>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Thanawan Saefung, Singapore.</p>
-    <p>Built with plain HTML, CSS and JavaScript.</p>
-  </div>
+<section id="contact" class="band" aria-labelledby="contact-title">
+    <div class="wrap band-inner">
+      <div class="band-text">
+        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="band-links">
+        <a class="btn btn-white" href="mailto:thanawans.2003@gmail.com">thanawans.2003@gmail.com</a>
+        <div class="band-sub">
+          <a href="https://www.linkedin.com/in/thanawansaefung">linkedin.com/in/thanawansaefung</a>
+          <a href="https://github.com/thanawansaefung">github.com/thanawansaefung</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="wrap site-foot">
+  <span>Thanawan Saefung · Singapore</span>
+  <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>
 <script src="../assets/js/replications.js" defer></script>

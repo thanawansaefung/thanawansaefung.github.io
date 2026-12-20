@@ -14,22 +14,23 @@
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/kanit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/sarabun-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
-  <div class="wrap">
+  <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
-    <nav class="site-nav" aria-label="Sections">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#skills">Skills</a>
-      <a href="../index.html#contact">Contact</a>
-    </nav>
-  </div>
+    <div class="nav-links">
+      <a class="navlink" href="../index.html#featured">Featured</a>
+      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#experience">Experience</a>
+      <a class="navlink" href="../index.html#skills">Skills</a>
+      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+    </div>
+  </nav>
 </header>
 
 <main id="main">
@@ -46,7 +47,28 @@
     </dl>
   </div>
 
-  <div class="wrap">
+  <div class="wrap case-body">
+    <section class="case-sec">
+      <h2>Problem</h2>
+      <div class="prose">
+        <p>Fitting modules around class slots and your own commitments takes a lot of trial and error. We wanted a planner you could just tell what you need.</p>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>What I did</h2>
+      <div class="prose">
+        <ul class="did"><li>Led the team.</li><li>Built a modular Python backend and an agentic workflow using Claude 3.5 Sonnet through AWS Bedrock.</li><li>Built a retrieval-augmented generation (RAG) pipeline over JSON module data, so the planner works from real module information.</li><li>Built a Streamlit interface that takes free-text requests such as &quot;I have CCA from 5 to 7 pm&quot; and resolves the timetable conflicts.</li></ul>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>Result</h2>
+      <div class="prose">
+        <p class="result">We finished a working planner within the hackathon. I earned the AWS Agentic AI Hackathon Certification from SimplifyNext.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap case-model">
     <figure class="model" aria-labelledby="m-title">
       <div class="model-top">
         <h2 id="m-title">Tell the planner what you need</h2>
@@ -64,38 +86,30 @@
     </figure>
   </div>
 
-  <div class="bands wrap">
-    <section class="band">
-      <h2>Problem</h2>
-      <div class="band-body prose">
-        <p>Fitting modules around class slots and your own commitments takes a lot of trial and error. We wanted a planner you could just tell what you need.</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2>What I did</h2>
-      <div class="band-body prose">
-        <ul class="did"><li>Led the team.</li><li>Built a modular Python backend and an agentic workflow using Claude 3.5 Sonnet through AWS Bedrock.</li><li>Built a retrieval-augmented generation (RAG) pipeline over JSON module data, so the planner works from real module information.</li><li>Built a Streamlit interface that takes free-text requests such as &quot;I have CCA from 5 to 7 pm&quot; and resolves the timetable conflicts.</li></ul>
-      </div>
-    </section>
-    <section class="band">
-      <h2>Result</h2>
-      <div class="band-body prose">
-        <p class="result">We finished a working planner within the hackathon. I earned the AWS Agentic AI Hackathon Certification from SimplifyNext.</p>
-      </div>
-    </section>
-  </div>
-
   <div class="wrap next">
     <p>Next project</p>
     <a href="sepsis-patient-flow.html">Sepsis patient flow in a hospital emergency department</a>
   </div>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Thanawan Saefung, Singapore.</p>
-    <p>Built with plain HTML, CSS and JavaScript.</p>
-  </div>
+<section id="contact" class="band" aria-labelledby="contact-title">
+    <div class="wrap band-inner">
+      <div class="band-text">
+        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="band-links">
+        <a class="btn btn-white" href="mailto:thanawans.2003@gmail.com">thanawans.2003@gmail.com</a>
+        <div class="band-sub">
+          <a href="https://www.linkedin.com/in/thanawansaefung">linkedin.com/in/thanawansaefung</a>
+          <a href="https://github.com/thanawansaefung">github.com/thanawansaefung</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="wrap site-foot">
+  <span>Thanawan Saefung · Singapore</span>
+  <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>
 <script src="../assets/js/planner.js" defer></script>

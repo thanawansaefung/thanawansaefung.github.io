@@ -5,11 +5,10 @@ export const site = {
   name: "Thanawan Saefung",
   tagline: "Industrial Systems Engineering, NUS",
   description:
-    "Thanawan Saefung. Final-year Industrial Systems Engineering student at NUS working on operations, supply chain and analytics problems.",
+    "Thanawan Saefung. Final-year Industrial Systems Engineering student at NUS with a Computer Engineering diploma. Open to full-time roles in Singapore from June 2027.",
   email: "thanawans.2003@gmail.com",
   linkedin: "https://www.linkedin.com/in/thanawansaefung",
   linkedinLabel: "linkedin.com/in/thanawansaefung",
-
   github: "https://github.com/thanawansaefung",
   siteUrl: "https://thanawansaefung.github.io",
   // To add a Resume link to the menu, put the PDF in src/assets/files/ and write its file name here.
@@ -17,32 +16,56 @@ export const site = {
 };
 
 export const hero = {
-  headline: ["I find where work gets stuck.", "Then I build the fix."],
+  kicker: "Industrial Systems Engineering, NUS · Computer Engineering diploma",
+  headline: "I find what slows things down, then build the fix.",
   lead:
-    "I'm Thanawan Saefung, a final-year Industrial Systems Engineering student at NUS. I work on operations, supply chain and analytics problems. When the answer is a tool, I write the software too.",
-  availability: "Graduating May 2027. Looking for full-time roles in Singapore.",
-  modelTitle: "This line is stuck at stage 2. Fix it.",
-  modelNote:
-    "A two-stage queue. It has the same structure as the printing queue study I am working on this semester. The numbers are made up for this page.",
+    "Final-year student graduating in May 2027. I have worked in procurement operations, logistics technology and AI testing. I am open to full-time roles in Singapore across operations, engineering, analytics and software.",
 };
 
-export const workIntro =
-  "Six projects. Each page has a small model you can run. Change an input and see what happens.";
+// The quick facts row under the headline
+export const facts = [
+  { label: "Degree", value: "BEng Industrial Systems Engineering, NUS" },
+  { label: "Graduating", value: "May 2027" },
+  { label: "Available", value: "Full-time from June 2027" },
+  { label: "Based in", value: "Singapore" },
+];
 
-// kinds of work, used by the dot chart in the experience section
-export const kinds = ["Analyze", "Build", "Operate", "Check", "Lead"];
+// The projects listed under the featured case, strongest first
+export const workOrder = ["3d-packing-tool", "batch-number-scanner", "agentic-course-planner", "sepsis-patient-flow", "printing-queue-simulation"];
+
+// The case featured at the top of the home page. The second one is kept in case you want to swap.
+export const features = {
+  "client-order-recovery": {
+    title: "Bringing back orders from a logistics client in Thailand",
+    meta: "SourceSage Technologies · Operations Intern · 2026",
+    problem: "Orders from a logistics client in Thailand kept falling.",
+    did: "I analyzed the order data in Python and found the root cause. The client treated SourceSage as one more supplier, not as a platform for long-tail purchases. So I led a training session for more than 80 of the client's staff.",
+    result: "Purchase orders went from 1 to 2 per fortnight to 5 to 6 per week.",
+  },
+  "3d-packing-tool": {
+    title: "A 3D packing tool for container loading",
+    meta: "Bolloré Logistics · Digital Innovation Intern · 2023 to 2024",
+    problem: "Items of different sizes had to be packed into containers within volume and weight limits.",
+    did: "I built a full-stack prototype. A Python and Flask backend places the items with py3dbp, a React.js front end takes the inputs, and a Three.js view shows the packing in 3D. I added multi-box packing when the team asked for it.",
+    result: "Projected to save about $8,700 a month. I presented it to senior management. It was not rolled out.",
+  },
+};
 
 export const projects = [
   {
     slug: "client-order-recovery",
     title: "Why a client's orders fell and what brought them back",
     short: "Client order recovery",
+    homeTitle: "Client order recovery",
+    figure: "1 to 2 orders a fortnight became 5 to 6 a week",
+    teaser: "Found why a logistics client in Thailand was ordering less, then led a training for more than 80 of their staff.",
+    tags: "Python · Order data analysis · Client training",
     summary:
       "Orders from a logistics client in Thailand were falling. I traced the cause in the data and ran the training that fixed it.",
     outcome: "Purchase orders went from 1 to 2 per fortnight to 5 to 6 per week.",
     where: "SourceSage Technologies, Singapore",
-    when: "May 2026 to Oct 2026",
-    role: "Operations Intern, then Person-in-Charge for Thailand operations (part-time)",
+    when: "May 2026 to Jul 2026",
+    role: "Operations Intern",
     status: "Done",
     tools: ["Python", "Jupyter", "Procurement operations", "Thai and English"],
     model: "orders",
@@ -67,9 +90,9 @@ export const projects = [
         result: "Purchase orders went from 1 to 2 per fortnight to 5 to 6 per week after the session.",
       },
       {
-        heading: "Day to day",
+        heading: "After the internship",
         body: [
-          "I ran procurement operations for the Thailand region from start to finish. That meant processing purchase orders, sourcing quotations and handling supplier and client communication in Thai and English.",
+          "I stayed on as Person-in-Charge for Thailand operations until December 2026. I ran procurement for the region from start to finish. That meant processing purchase orders, sourcing quotations and handling supplier and client communication in Thai and English.",
           "I also researched futures and physical prices and prepared bi-weekly reports for the company's price reporting business.",
         ],
       },
@@ -79,20 +102,24 @@ export const projects = [
     slug: "3d-packing-tool",
     title: "A 3D packing tool for a logistics company",
     short: "3D packing tool",
+    homeTitle: "3D packing tool",
+    figure: "Projected savings of about $8,700 a month",
+    teaser: "A full-stack prototype that packs items into containers within volume and weight limits and shows the result in 3D. Presented to senior management, not rolled out.",
+    tags: "Python · Flask · py3dbp · React.js · Three.js",
     summary:
       "A full-stack web app that works out how to pack items of different sizes into containers and shows the result in 3D.",
-    outcome: "Estimated savings of $8,700 per month and a 36% monthly ROI.",
+    outcome: "Prototype projected to save about $8,700 a month.",
     where: "Bolloré Logistics, Singapore",
     when: "Sep 2023 to Feb 2024",
     role: "Digital Innovation Intern. Full-stack developer on this project",
-    status: "Done",
+    status: "Prototype",
     tools: ["Python", "Flask", "py3dbp", "React.js", "Three.js"],
     model: "packing",
     sections: [
       {
         heading: "Problem",
         body: [
-          "Items of different sizes had to fit into containers without going over the volume and weight limits. Working this out by hand was slow.",
+          "Items of different sizes had to be packed into containers without going over the volume and weight limits.",
         ],
       },
       {
@@ -108,8 +135,10 @@ export const projects = [
       },
       {
         heading: "Result",
-        result: "Estimated savings of $8,700 per month and a 36% monthly ROI.",
-        body: ["I presented the prototype to senior management at B. Lab."],
+        result: "Projected to save about $8,700 a month.",
+        body: [
+          "I presented the prototype to senior management at B. Lab. It stayed a prototype and was not rolled out, so the savings are an estimate, not money the company saved.",
+        ],
       },
     ],
   },
@@ -117,13 +146,17 @@ export const projects = [
     slug: "batch-number-scanner",
     title: "Reading batch numbers where there is no barcode",
     short: "Batch number scanner",
+    homeTitle: "Batch number scanner",
+    figure: "Automated a manual counting step",
+    teaser: "Reads batch numbers from video for inventory that has no barcode. I benchmarked OCR engines before building it.",
+    tags: "Python · OpenCV · PyTorch · EasyOCR",
     summary:
       "Some inventory had no barcode and was counted by hand. I built a scanner that reads the batch number from video.",
     outcome: "Automated a manual counting step in inbound logistics.",
     where: "Bolloré Logistics, Singapore",
     when: "Sep 2023 to Feb 2024",
     role: "Digital Innovation Intern. Developer on this project",
-    status: "Done",
+    status: "Prototype",
     tools: ["Python", "OpenCV", "PyTorch", "EasyOCR"],
     model: "scanner",
     sections: [
@@ -152,6 +185,10 @@ export const projects = [
     slug: "agentic-course-planner",
     title: "A course planner that takes plain requests",
     short: "Agentic course planner",
+    homeTitle: "Agentic course planner",
+    figure: "Led the team, earned the AWS Agentic AI Hackathon Certification",
+    teaser: "Students type requests like \"I have CCA from 5 to 7 pm\" and the planner resolves timetable conflicts, using Claude 3.5 Sonnet on AWS Bedrock.",
+    tags: "Python · AWS Bedrock · RAG · Streamlit",
     summary:
       "A hackathon build. You type a request in plain English and the planner works your timetable around it.",
     outcome: "Plans a timetable around requests typed in plain English.",
@@ -187,6 +224,10 @@ export const projects = [
     slug: "sepsis-patient-flow",
     title: "Sepsis patient flow in a hospital emergency department",
     short: "Sepsis patient flow",
+    homeTitle: "Sepsis patient flow in an emergency department",
+    figure: "Input analysis done so far",
+    teaser: "A year-long project with a public healthcare group in Singapore. I work on process design and modeling. No results yet.",
+    tags: "Process design · Input analysis · Distribution fitting",
     summary:
       "A year-long NUS Systems Design Project with a public healthcare group in Singapore. I am assigned to the process design and modeling.",
     outcome: "In progress. Input analysis for the simulation is under way.",
@@ -225,38 +266,46 @@ export const projects = [
     slug: "printing-queue-simulation",
     title: "Queues at self-service printing stations",
     short: "Printing queue simulation",
+    homeTitle: "Printing queue simulation",
+    figure: "Average upload wait cut from about 44 s to about 2 s",
+    teaser: "Coursework. A FlexSim model of a library's self-service printing stations. On one floor the upload station was the bottleneck.",
+    tags: "FlexSim · Discrete-event simulation · Input analysis",
     summary:
-      "A discrete-event simulation of self-service printing stations at a university library, built in FlexSim.",
-    outcome: "In progress. The model is a two-stage queue built in FlexSim.",
+      "A discrete-event simulation of a university library's self-service printing stations on two floors, built in FlexSim.",
+    outcome: "The upload station was the bottleneck on one floor.",
     where: "NUS Simulation module group project",
-    when: "Aug 2026 to present",
-    role: "Simulation Analyst. I cover the limitations and impact of the model",
-    status: "In progress",
+    when: "Aug 2026 to Nov 2026",
+    role: "Simulation Analyst. I built and ran the model",
+    status: "Done",
     tools: ["FlexSim", "Discrete-event simulation", "Statistics"],
     model: "replications",
     sections: [
       {
         heading: "Problem",
         body: [
-          "Students queue to use self-service printing stations. The project models the stations as a queueing system.",
+          "Students queue to use self-service printing stations. The project models the stations to find where students wait and what would cut that wait.",
         ],
       },
       {
         heading: "The model",
         body: [
-          "The system is a two-stage queue. Stage one is login and upload. Stage two is payment and print. The model at the top of the home page has the same structure.",
+          "Each station has an upload step, then a payment step, then a printer. One floor has a single station. The other has two, and students join the shorter queue.",
+          "From the observation data I classified students as proactive or hesitant. A hesitant student waits for the previous person to finish paying before starting to upload. Of 25 students we could classify, 64% were proactive and 36% hesitant, and the model includes both.",
         ],
       },
       {
-        heading: "Methods",
+        heading: "What I did",
         list: [
-          "Input analysis with distribution fitting and goodness-of-fit tests.",
-          "Output analysis with replications, a warm-up period and confidence intervals.",
+          "Built and ran the model in FlexSim.",
+          "Fitted distributions to the observed arrival and service times, keeping fits with a p-value above 0.05, a finite mean and no meaningful chance of negative times.",
+          "Ran scenarios in the FlexSim Experimenter with 30 replications each, a one-hour warm-up and a 12-hour day.",
+          "Presented the input analysis, the model and the results.",
         ],
       },
       {
-        heading: "Where it stands",
-        body: ["The project is still running, so there is no result to report yet."],
+        heading: "Result",
+        result: "On one floor the upload station was the bottleneck. A second upload station cut the average upload wait from about 44 s to about 2 s.",
+        body: ["Adding payment stations alone made almost no difference."],
       },
     ],
   },
@@ -264,36 +313,37 @@ export const projects = [
 
 export const experience = [
   {
-    when: "May 2026 to Oct 2026",
+    id: "sourcesage",
+    when: "May 2026 to Dec 2026",
     org: "SourceSage Technologies",
-    role: "Person-in-Charge, Thailand Operations (part-time). Before that, Operations Intern",
+    role: "Person-in-Charge, Thailand Operations",
+    sub: "Previously Operations Intern",
     body:
-      "Ran procurement operations for the Thailand region, from purchase orders and quotation sourcing to supplier and client communication in Thai and English. Diagnosed a drop in orders and led the training that reversed it.",
-    kinds: ["Analyze", "Operate", "Lead"],
+      "Ran procurement operations for the Thailand region end to end, from purchase orders and quotation sourcing to supplier and client communication in Thai and English. Found why a client's orders were falling and led the training that turned it around. Also prepared bi-weekly futures and physical price reports.",
   },
   {
+    id: "aisg",
     when: "Aug 2025 to Mar 2026",
     org: "AI Singapore",
     role: "Quality Assurance (part-time)",
     body:
-      "Tested a regional large language model built for the ASEAN market for linguistic accuracy and cultural relevance. Flagged hallucinations and sent structured feedback to the engineers.",
-    kinds: ["Check"],
+      "Tested a regional large language model for the ASEAN market for linguistic accuracy and cultural relevance. Flagged hallucinations and sent structured feedback to engineers.",
   },
   {
+    id: "raffles",
     when: "Aug 2024 to Aug 2025",
     org: "NUS Raffles Hall",
     role: "Flag Vice President",
     body:
-      "Ran community programs with AWWA for more than 20 volunteers. Was on the core planning team for an event with more than 280 participants. Led merchandise fundraising for the beneficiaries.",
-    kinds: ["Operate", "Lead"],
+      "Ran community programs with AWWA for 20+ volunteers. Core planning team for a 280+ participant event. Merchandise fundraising.",
   },
   {
+    id: "bollore",
     when: "Sep 2023 to Feb 2024",
     org: "Bolloré Logistics",
     role: "Digital Innovation Intern",
     body:
-      "Built the 3D packing tool and the batch number scanner. Looked into new technology for operational bottlenecks and ran several projects at once in agile sprints, including hardware and software integration.",
-    kinds: ["Analyze", "Build"],
+      "Built the 3D packing tool and the batch number scanner as prototypes, and presented both to senior management. Worked in agile sprints, including hardware and software integration.",
   },
 ];
 
@@ -301,35 +351,28 @@ export const education = [
   {
     when: "Expected May 2027",
     org: "National University of Singapore",
-    role: "Bachelor of Engineering (Industrial Systems Engineering & Management)",
-    body:
-      "Specialization in Analytics & Decision Intelligence. Modules include Operations Research, Simulation, Statistics for Engineering Applications and the Systems Design Project.",
+    role: "Bachelor of Engineering (Industrial Systems Engineering and Management)",
+    body: "Specialization in Analytics and Decision Intelligence.",
+    note: "Operations Research, Simulation, Statistics for Engineering Applications, Systems Design Project",
   },
   {
     when: "Apr 2021 to Feb 2024",
     org: "Singapore Polytechnic",
     role: "Diploma in Computer Engineering",
-    body: "GPA 3.76/4.00.",
+    body: "GPA 3.76 out of 4.00.",
   },
 ];
 
 export const certifications = [
   "AWS Agentic AI Hackathon Certification, SimplifyNext, Oct 2025",
   "Certificate in Internet of Things, Singapore Polytechnic, Sep 2023",
-  "Docker Fundamentals, VMware, Jul 2022",
-  "Kubernetes Fundamentals, VMware, Jul 2022",
+  "Docker Fundamentals and Kubernetes Fundamentals, VMware, Jul 2022",
 ];
 
 export const skills = [
   {
     label: "Optimization and analytics",
-    items: [
-      "Linear programming",
-      "Discrete-event simulation",
-      "Input and output analysis",
-      "Statistical modeling",
-      "Linear regression",
-    ],
+    items: ["Linear programming", "Discrete-event simulation", "Input and output analysis", "Statistical modeling", "Regression"],
   },
   {
     label: "Programming",
@@ -337,15 +380,16 @@ export const skills = [
   },
   {
     label: "Tools",
-    items: ["FlexSim", "AWS", "Flask and React.js", "OpenCV and PyTorch", "Streamlit", "Figma"],
+    items: ["FlexSim", "AWS", "Flask", "React.js", "OpenCV", "PyTorch", "Streamlit", "Figma"],
   },
   {
     label: "Languages",
-    items: ["English, fluent", "Thai, fluent", "Chinese, conversational"],
+    items: ["English", "Thai", "Chinese"],
+    suffix: { English: " (fluent)", Thai: " (fluent)", Chinese: " (conversational)" },
   },
 ];
 
 export const contact = {
-  lead:
-    "I am looking for full-time roles in operations, supply chain, industrial engineering and analytics. I can start after May 2027.",
+  heading: "Hiring a graduate engineer or analyst?",
+  lead: "I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.",
 };

@@ -14,22 +14,23 @@
 <meta property="og:image" content="https://thanawansaefung.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/kanit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/sarabun-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
-  <div class="wrap">
+  <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../index.html">Thanawan Saefung</a>
-    <nav class="site-nav" aria-label="Sections">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#skills">Skills</a>
-      <a href="../index.html#contact">Contact</a>
-    </nav>
-  </div>
+    <div class="nav-links">
+      <a class="navlink" href="../index.html#featured">Featured</a>
+      <a class="navlink" href="../index.html#work">Work</a>
+      <a class="navlink" href="../index.html#experience">Experience</a>
+      <a class="navlink" href="../index.html#skills">Skills</a>
+      <a class="btn btn-line" href="mailto:thanawans.2003@gmail.com">Email me</a>
+    </div>
+  </nav>
 </header>
 
 <main id="main">
@@ -41,12 +42,34 @@
       <div><dt>Where</dt><dd>Bolloré Logistics, Singapore</dd></div>
       <div><dt>When</dt><dd>Sep 2023 to Feb 2024</dd></div>
       <div><dt>Role</dt><dd>Digital Innovation Intern. Full-stack developer on this project</dd></div>
-      <div><dt>Status</dt><dd>Done</dd></div>
+      <div><dt>Status</dt><dd>Prototype</dd></div>
       <div class="wide"><dt>Tools</dt><dd>Python, Flask, py3dbp, React.js, Three.js</dd></div>
     </dl>
   </div>
 
-  <div class="wrap">
+  <div class="wrap case-body">
+    <section class="case-sec">
+      <h2>Problem</h2>
+      <div class="prose">
+        <p>Items of different sizes had to be packed into containers without going over the volume and weight limits.</p>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>What I did</h2>
+      <div class="prose">
+        <ul class="did"><li>Used the py3dbp library to place items inside containers under the volume and weight limits.</li><li>Built a modular Flask and Python backend for the packing logic.</li><li>Built a React.js frontend for user input and data management.</li><li>Built an interactive Three.js view that shows the packing result in 3D in real time.</li><li>Added multi-box packing when it was requested.</li><li>Worked in agile sprints with regular check-ins with my supervisor.</li></ul>
+      </div>
+    </section>
+    <section class="case-sec">
+      <h2>Result</h2>
+      <div class="prose">
+        <p class="result">Projected to save about $8,700 a month.</p>
+        <p>I presented the prototype to senior management at B. Lab. It stayed a prototype and was not rolled out, so the savings are an estimate, not money the company saved.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap case-model">
     <figure class="model" aria-labelledby="m-title">
       <div class="model-top">
         <h2 id="m-title">Pack a container. Try both orders and compare.</h2>
@@ -67,39 +90,30 @@
     </figure>
   </div>
 
-  <div class="bands wrap">
-    <section class="band">
-      <h2>Problem</h2>
-      <div class="band-body prose">
-        <p>Items of different sizes had to fit into containers without going over the volume and weight limits. Working this out by hand was slow.</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2>What I did</h2>
-      <div class="band-body prose">
-        <ul class="did"><li>Used the py3dbp library to place items inside containers under the volume and weight limits.</li><li>Built a modular Flask and Python backend for the packing logic.</li><li>Built a React.js frontend for user input and data management.</li><li>Built an interactive Three.js view that shows the packing result in 3D in real time.</li><li>Added multi-box packing when it was requested.</li><li>Worked in agile sprints with regular check-ins with my supervisor.</li></ul>
-      </div>
-    </section>
-    <section class="band">
-      <h2>Result</h2>
-      <div class="band-body prose">
-        <p class="result">Estimated savings of $8,700 per month and a 36% monthly ROI.</p>
-        <p>I presented the prototype to senior management at B. Lab.</p>
-      </div>
-    </section>
-  </div>
-
   <div class="wrap next">
     <p>Next project</p>
     <a href="batch-number-scanner.html">Reading batch numbers where there is no barcode</a>
   </div>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Thanawan Saefung, Singapore.</p>
-    <p>Built with plain HTML, CSS and JavaScript.</p>
-  </div>
+<section id="contact" class="band" aria-labelledby="contact-title">
+    <div class="wrap band-inner">
+      <div class="band-text">
+        <h2 id="contact-title">Hiring a graduate engineer or analyst?</h2>
+        <p>I am open to full-time roles in Singapore from June 2027. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="band-links">
+        <a class="btn btn-white" href="mailto:thanawans.2003@gmail.com">thanawans.2003@gmail.com</a>
+        <div class="band-sub">
+          <a href="https://www.linkedin.com/in/thanawansaefung">linkedin.com/in/thanawansaefung</a>
+          <a href="https://github.com/thanawansaefung">github.com/thanawansaefung</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="wrap site-foot">
+  <span>Thanawan Saefung · Singapore</span>
+  <a class="navlink" href="../index.html#top">Back to top</a>
 </footer>
 <script src="../assets/js/site.js" defer></script>
 <script src="../assets/js/packing.js" defer></script>

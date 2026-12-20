@@ -26,34 +26,6 @@ export const glyphs = {
 };
 
 export const models = {
-  /* Home page hero: a two-stage queue you can fix */
-  flow: (hero) => `      <figure class="model flow" aria-labelledby="flow-title">
-        <div class="model-top">
-          <h2 id="flow-title">${hero.modelTitle}</h2>
-          <button class="btn btn-primary" id="flow-toggle" type="button" aria-pressed="false">Add a second station at stage 2</button>
-        </div>
-        <div class="sheet">
-          <canvas id="flow-line" role="img" aria-label="Dots move through two service stages. A line builds up in front of stage 2."></canvas>
-        </div>
-        <div class="flow-under">
-          <dl class="readout">
-            <div><dt>Waiting at stage 1</dt><dd id="flow-q1">0</dd></div>
-            <div><dt>Waiting at stage 2</dt><dd id="flow-q2">0</dd></div>
-            <div><dt>Finished per minute</dt><dd id="flow-rate">0</dd></div>
-          </dl>
-          <div class="flow-chart">
-            <p id="flow-chart-label">Waiting at stage 2 over the last minute</p>
-            <canvas id="flow-chart" role="img" aria-labelledby="flow-chart-label"></canvas>
-          </div>
-        </div>
-        <figcaption class="model-note">
-          <span class="key"><i style="--c: var(--mark)"></i>Waiting</span>
-          <span class="key"><i style="--c: var(--pen)"></i>Being served</span>
-          <span class="key"><i style="--c: var(--ink)"></i>Finished</span>
-          <span class="note-text">${hero.modelNote}</span>
-        </figcaption>
-      </figure>`,
-
   orders: () => `    <figure class="model" aria-labelledby="m-title">
       <div class="model-top">
         <h2 id="m-title">Purchase orders before and after the training</h2>
