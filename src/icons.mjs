@@ -19,6 +19,17 @@ function isoBox(x0, x1, y0, y1, z0, z1, cls, i) {
 const MULTS = [1.1, 1.2, 5.1, 2.4, 30.7, 49];
 
 export const icons = {
+  // A patent sheet with its inventors linked as one team. On hover each inventor is counted in turn,
+  // the way team size is measured. Nothing is added or taken away, so it suggests no finding.
+  teams: wrap(
+    "teams",
+    `<path d="M9 5h21l8 8v26H9z" fill="#fff"/><path d="M30 5v8h8"/>` +
+      `<path class="soft" d="M14 17h12M14 22h18M14 27h14"/>` +
+      `<path d="M30 39 45 33M45 33l2 14M47 47 33 50M33 50l-3-11M30 39l17 8"/>` +
+      [[30, 39], [45, 33], [47, 47], [33, 50]].map(([x, y], i) =>
+        `<circle class="a-count${i === 1 ? " ac-fill" : ""}" style="--i:${i}" cx="${x}" cy="${y}" r="3.8" fill="#fff"${i === 1 ? ' stroke="#0A6B4E"' : ""}/>`).join("")
+  ),
+
   // Patient path. Arrive, triage, treat, then a dashed last step that is not designed yet.
   flow: wrap(
     "flow",

@@ -21,7 +21,7 @@ export const hero = {
   eyebrow: "Industrial Systems Engineering at NUS",
   headline: "I find the real cause, then fix the process.",
   lead:
-    "At SourceSage I found out why a client in Thailand was ordering less and helped turn it around. Later I negotiated a recurring order they asked for. Monthly margin for the region grew to about 49 times its average before I joined. I am looking for full-time roles in Singapore from June 2027 in operations, supply chain, industrial engineering, analytics and software.",
+    "At SourceSage I found why a client in Thailand was ordering less and trained their staff. Later I negotiated a recurring order they asked for. Monthly margin for the region grew to about 49 times its average before I joined. I am looking for full-time roles in Singapore from June 2027 in operations, supply chain, industrial engineering, analytics and software.",
   chips: ["Graduating May 2027", "Based in Singapore", "Fluent in English and Thai", "Computer Engineering diploma"],
 };
 
@@ -52,14 +52,16 @@ export const feature = {
   eyebrow: "Featured case",
   title: "Thailand's monthly margin grew to about 49 times its average before I joined",
   meta: ["SourceSage Technologies", "May 2026 to Dec 2026"],
-  lead: "It happened in two steps. First I found out why a client was ordering less. Then I ran the region and negotiated a recurring order.",
+  lead: "Two steps drove it. First I found why a client was ordering less and trained their staff. Then I took over the region and negotiated a recurring order.",
   steps: [
+    // The order increase (1 or 2 a fortnight to 5 or 6 a week) appears ONLY here on the whole site.
+    // Do not repeat it in a project row, a case page or the experience block.
     {
       when: "May to Jul 2026",
       role: "Operations Intern",
       title: "Found why orders were falling",
       body:
-        "Orders from a logistics client in Thailand kept dropping. I analyzed the order data in Python and found the cause. They saw SourceSage as one more supplier to ask for quotes, not as a platform for their many small purchases. I led a training session for more than 80 of their staff.",
+        "Orders from a client in Thailand kept dropping. I analyzed the order data in Python and found a positioning problem. They saw SourceSage as one more supplier to ask for quotes, not as a platform for their many small purchases. So I led a training session for more than 80 of their staff on using it that way.",
       before: ["1 or 2", "orders a fortnight"],
       after: ["5 or 6", "orders a week"],
     },
@@ -68,7 +70,7 @@ export const feature = {
       role: "Person-in-Charge, Thailand Operations",
       title: "Negotiated a recurring order",
       body:
-        "Once I was running the region, I negotiated a recurring order with a supplier and set up the procurement process for it. I also ran the region's day-to-day procurement, from purchase orders to quotes, in Thai and English.",
+        "I ran the region's procurement end to end, from purchase orders to quotes, in Thai and English. When the client asked for a recurring order from one of our suppliers, I negotiated it and set up the procurement process behind it.",
       stat: ["About 49x", "October margin, against the average month before I joined"],
     },
   ],
@@ -76,7 +78,10 @@ export const feature = {
 };
 
 // The project list on the home page and the "Next project" links. Newest first, by start date.
+// The dissertation leads the list and carries featured: true so it can be styled as the top pick.
+// It started in Aug 2026, the same month as the sepsis project, so the list still runs newest first.
 export const workOrder = [
+  "ai-rd-teams-dissertation",
   "sepsis-patient-flow",
   "printing-queue-simulation",
   "client-order-recovery",
@@ -87,15 +92,76 @@ export const workOrder = [
 
 export const projects = [
   {
+    slug: "ai-rd-teams-dissertation",
+    year: "2026",
+    // Featured at the top of the Projects list.
+    featured: true,
+    icon: "teams",
+    title: "Has generative AI shrunk R&D teams? Evidence from inventor teams on IT patents",
+    short: "Generative AI and R&D team size",
+    homeTitle: "Testing whether generative AI is shrinking R&D teams",
+    figure: "A difference-in-differences study of IT patents from 2017 to 2024. Design done, no results yet",
+    teaser:
+      "My solo final-year dissertation asks whether inventor teams on IT patents have become smaller since generative AI arrived, in work that is more exposed to AI. I set the research question and designed the method, which compares team size before and after 2023 across fields with high and low AI exposure.",
+    tags: "Difference-in-differences · Event study · Patent data · AI exposure scoring",
+    summary:
+      "My final-year BEng dissertation at NUS, written on my own. It asks whether inventor teams on IT patents have become smaller since generative AI arrived, in work that is more exposed to AI.",
+    callout: {
+      label: "Where it stands",
+      text: "In progress. The literature review, research question, hypotheses, method design and progress report are done. There are no results yet.",
+    },
+    where: "NUS final-year BEng dissertation",
+    when: "Aug 2026 to present",
+    role: "Sole author, supervised by an NUS faculty member",
+    status: "In progress",
+    tools: ["Difference-in-differences", "Event study design", "PatentsView patent data", "Task-based AI exposure scoring"],
+    // A static diagram of the study design. It has no script.
+    model: "study",
+    sections: [
+      {
+        heading: "The question",
+        body: [
+          "Generative AI arrived in late 2022. Research by Hoffmann and colleagues showed it can reduce how much people collaborate, and suggested it could flatten firms, but did not test that directly.",
+          "I want to know if the effect shows up inside firms as smaller R&D teams. So the question is whether inventor teams on IT patents have become smaller since then, in work that is more exposed to AI.",
+        ],
+      },
+      {
+        heading: "Key design choices",
+        list: [
+          "I measure teams through patents, not headcount. Firm headcount is a weak signal because firms keep opening new roles. The inventors listed on a patent show the team that actually did the work.",
+          "I measure exposure to AI, not adoption. Few firms report how much they use AI, so I score how exposed the work itself is instead.",
+          "I fix the exposure measure before generative AI arrived. Each field's score comes from its 2017 to 2021 patents, so later changes cannot shape it.",
+          "I plan for the biggest threat to the result. Firms that cut staff, or that already used a lot of AI before 2022, could bias the comparison. Firm controls and an instrumental variable approach are in the plan to deal with this.",
+        ],
+      },
+      {
+        heading: "Data and exposure score",
+        body: [
+          "The study uses published patent applications from PatentsView, with priority years from 2017 to 2024, filed by US-listed public IT firms. Team size is the number of inventors on each patent.",
+          "Each patent gets an AI exposure score by matching its abstract to task-level ratings of how exposed that work is to AI. The scoring follows the task-based exposure methods of Felten, Eloundou and Webb.",
+        ],
+      },
+      {
+        heading: "The method",
+        list: [
+          "A difference-in-differences design compares team size before and after 2023 in fields with high and low AI exposure.",
+          "An event study with 2022 as the reference year will show how the gap between the two groups moves year by year.",
+          "Robustness checks will rerun the comparison with log team size and with Poisson models.",
+        ],
+      },
+    ],
+  },
+
+  {
     slug: "sepsis-patient-flow",
     year: "2026",
     icon: "flow",
     title: "Modeling sepsis patient flow in an emergency department",
     short: "Sepsis patient flow",
     homeTitle: "Modeling sepsis patient flow in an emergency department",
-    figure: "Input analysis done. Process design comes next.",
+    figure: "Input analysis done. Process design comes next",
     teaser:
-      "A year-long project with a public healthcare group in Singapore to find the bottlenecks in how sepsis patients move through the emergency department. Our team has observed the department on site and fitted distributions to hospital data for the simulation. I am assigned to the process design, which comes next.",
+      "A year-long project with a public healthcare group in Singapore to find where sepsis patients get held up in the emergency department. Our team has observed the department on site and fitted distributions to hospital data as inputs for the simulation. I am assigned to the process design, which comes next.",
     tags: "Process design · Input analysis · Simulation",
     summary:
       "A year-long NUS Systems Design Project with a public healthcare group in Singapore. The goal is to find the bottlenecks in how sepsis patients move through the emergency department and improve the flow.",
@@ -110,24 +176,22 @@ export const projects = [
       {
         heading: "The question",
         body: [
-          "The project models how sepsis patients move through an emergency department. The aim is to find the bottlenecks and improve the flow.",
+          "The project models how sepsis patients move through an emergency department. The aim is to find where they get held up and improve the flow.",
         ],
       },
       {
         heading: "Done so far",
         list: [
-          "A literature review.",
-          "A review of the sepsis clinical guidelines.",
-          "On-site observation of the emergency department workflow.",
-          "A site visit to learn how the hospital's data is structured.",
-          "Selecting the relevant data from large hospital datasets.",
-          "Input analysis for the simulation, fitting distributions to the data.",
+          "We reviewed the research and the sepsis clinical guidelines to learn how sepsis care should move through the department.",
+          "We observed the emergency department on site to see how the workflow runs in practice.",
+          "A site visit showed us how the hospital structures its data. We then selected the data that matters for sepsis flow from large hospital datasets.",
+          "We fitted probability distributions to that data. These are the inputs the simulation will run on.",
         ],
       },
       {
         heading: "Next",
         body: [
-          "The process design itself. I am assigned to it, and the team is still discussing the solution.",
+          "The process design comes next, and I am assigned to it. The team is still discussing the solution, so there are no results yet.",
         ],
       },
     ],
@@ -169,11 +233,11 @@ export const projects = [
       {
         heading: "What I did",
         list: [
-          "Built and ran the model in FlexSim, including the student behavior and the model assumptions.",
-          "Fitted distributions to the observed arrival, upload, payment and printing times. I kept the best fit with a p-value above 0.05, a finite mean and no real chance of negative times.",
-          "Ran scenarios in the FlexSim Experimenter with 30 replications each, a one-hour warm-up and a 12-hour day, and reported 95% confidence intervals.",
-          "Found and fixed a parameter error that had stopped the Experimenter from adding stations.",
-          "Presented the input analysis, the model and the results.",
+          "I built the model in FlexSim, including how proactive and hesitant students behave at the stations and the assumptions behind it.",
+          "I fitted distributions to the observed arrival, upload, payment and printing times. I kept the best-ranked fit only if it had a p-value above 0.05, a finite mean and almost no chance of a negative time.",
+          "I ran each scenario 30 times in the FlexSim Experimenter, with a one-hour warm-up and a 12-hour day to match a full weekday. Every result is reported with a 95% confidence interval.",
+          "When the Experimenter would not add stations, I traced it to a parameter reference error and fixed it so the scenarios could run.",
+          "I presented the input analysis, the model and the results to close the project.",
         ],
       },
       {
@@ -192,12 +256,12 @@ export const projects = [
     title: "Why a client's orders fell, and how the region's margin grew",
     short: "Client order recovery and margin growth",
     homeTitle: "Turning around falling orders from a client in Thailand",
-    figure: "Orders went from 1 or 2 a fortnight to 5 or 6 a week",
+    figure: "Found the root cause in the order data and trained more than 80 client staff",
     teaser:
-      "I traced falling orders from a logistics client to how they saw us, as one more supplier to ask for quotes, and trained more than 80 of their staff. Later I ran procurement for the region and negotiated a recurring order they had asked for.",
+      "I analyzed the order data in Python and traced the drop to how the client saw us, as one more supplier to ask for quotes. I trained more than 80 of their staff to use us as a platform instead. Later I ran procurement for the region and negotiated a recurring order the client had asked for.",
     tags: "Python · Order data analysis · Procurement operations",
     summary:
-      "A logistics client in Thailand was ordering less. I found out why and trained their staff. Later I ran procurement for the region and negotiated a recurring order the client asked for.",
+      "A client in Thailand was ordering less. I found the cause in the order data and trained more than 80 of their staff. Later I ran procurement for the region and negotiated a recurring order the client asked for.",
     callout: { label: "Result", text: "Monthly margin for the region grew to about 49 times its average before I joined." },
     where: "SourceSage Technologies, Singapore",
     when: "May 2026 to Dec 2026",
@@ -209,29 +273,26 @@ export const projects = [
       {
         heading: "The problem",
         body: [
-          "Orders from the Thailand region were falling. The main client there was a logistics company.",
+          "Orders from the Thailand region kept falling during my internship.",
         ],
       },
       {
         heading: "What I found",
         body: [
-          "I analyzed the order and revenue data in Python, in Jupyter notebooks. The cause was how the client saw us. They treated SourceSage as one more supplier and kept asking for quotes. They were not using it as a platform for their many small purchases.",
+          "I analyzed the order and revenue data in Python, in Jupyter notebooks. The cause was positioning. The client treated SourceSage as one more supplier and kept asking for quotes. They were not using it as a platform for their many small purchases.",
         ],
       },
       {
-        heading: "The training",
-        list: [
-          "Led a training session for more than 80 of the client's staff. It showed how the platform brings e-commerce and marketplace suppliers into one place.",
-          "Translated the 26-slide training script from Thai to English.",
+        heading: "The fix",
+        body: [
+          "The fix was to change how the client used us. I led a training session for more than 80 of their staff. It showed how the platform brings e-commerce and marketplace suppliers into one place, so they could treat it as a platform and not as a supplier to quote.",
         ],
-        result: "Orders went from 1 or 2 a fortnight to 5 or 6 a week after the session.",
       },
       {
-        heading: "Recurring order and running the region",
+        heading: "Running the region",
         list: [
-          "The client asked for a recurring order from one of our suppliers. I negotiated it with the supplier and set up the procurement process for it.",
-          "From August I was Person-in-Charge for Thailand operations. I ran procurement for the region end to end. That meant processing purchase orders, sourcing quotations and handling supplier and client communication in Thai and English.",
-          "I also prepared bi-weekly reports on futures and physical prices for the company's price reporting business.",
+          "From August I ran procurement for the Thailand region end to end as Person-in-Charge. That covered purchase orders, quotation sourcing, and supplier and client communication in Thai and English.",
+          "The client asked for a recurring order from one of our suppliers. I negotiated it with the supplier and set up the procurement process to run it.",
         ],
       },
     ],
@@ -266,10 +327,9 @@ export const projects = [
       {
         heading: "What I did",
         list: [
-          "Led the team.",
-          "Built a modular Python backend and an agentic workflow using Claude 3.5 Sonnet through AWS Bedrock.",
-          "Built a retrieval-augmented generation (RAG) pipeline over JSON module data, so the planner answers from real module information.",
-          "Built a Streamlit app that takes free-text requests such as \"I have CCA from 5 to 7 pm\" and resolves the timetable clashes.",
+          "I led the team and built the modular Python backend, with an agentic workflow running on Claude 3.5 Sonnet through AWS Bedrock.",
+          "I built a retrieval-augmented generation (RAG) pipeline over JSON module data, so the planner answers from real module information and not from the model's memory.",
+          "I built the Streamlit app. It takes a plain request such as \"I have CCA from 5 to 7 pm\" and resolves the timetable clashes.",
         ],
       },
       {
@@ -309,12 +369,10 @@ export const projects = [
       {
         heading: "What I did",
         list: [
-          "Used the py3dbp library to place items inside containers under the volume and weight limits.",
-          "Built a modular Flask and Python backend for the packing logic.",
-          "Built a React.js front end for user input and data management.",
-          "Built an interactive Three.js view that shows the packing result in 3D in real time.",
-          "Added multi-box packing when it was requested.",
-          "Worked in agile sprints with regular check-ins with my supervisor.",
+          "I built the packing logic in a modular Flask and Python backend, using the py3dbp library to place items of different sizes under volume and weight limits.",
+          "I built a React.js front end for entering items and managing the data, and a Three.js view that shows the packed container in 3D in real time.",
+          "I added multi-box packing after it was requested.",
+          "I ran the project in agile sprints with regular meetings with my supervisor, then presented the prototype to senior management.",
         ],
       },
       {
@@ -356,9 +414,9 @@ export const projects = [
       {
         heading: "What I did",
         list: [
-          "Came up with the idea and built the scanner.",
-          "Tested several OCR engines against each other, then built a custom approach that worked in warehouse conditions.",
-          "Built an OpenCV pipeline that steadies and cleans up each video frame, so the text can be read even when the video is blurry or the item is moving.",
+          "I came up with the idea for the scanner and built it to automate that manual count.",
+          "I benchmarked several OCR engines against each other, then settled on a custom approach that worked in warehouse conditions.",
+          "I built an OpenCV pipeline that steadies and cleans up each video frame, so the text can be read even when the video is blurry or the item is moving.",
         ],
       },
       {
@@ -379,7 +437,7 @@ export const experience = [
     role: "Person-in-Charge, Thailand Operations",
     sub: "Operations Intern from May to Jul 2026, then Person-in-Charge from Aug 2026",
     body:
-      "Ran procurement for the Thailand region end to end, from purchase orders and quotation sourcing to supplier and client communication in Thai and English. Found why a client's orders were falling and trained more than 80 of their staff. Negotiated a recurring order the client asked for and set up its procurement. Monthly margin for the region grew to about 49 times its average before I joined. Also prepared bi-weekly futures and physical price reports.",
+      "Ran procurement for the Thailand region end to end, from purchase orders and quotation sourcing to supplier and client communication in Thai and English. Traced a client's falling orders to a positioning problem and trained more than 80 of their staff. Negotiated a recurring order the client asked for and set up its procurement. Monthly margin for the region grew to about 49 times its average before I joined.",
     link: { href: "work/client-order-recovery.html", text: "Read the case" },
   },
   {
@@ -396,7 +454,7 @@ export const experience = [
     org: "Bolloré Logistics",
     role: "Digital Innovation Intern",
     body:
-      "Built two prototypes, a 3D packing tool projected to save about $8,700 a month and a scanner that reads batch numbers on inventory with no barcode. Presented both to senior management. Worked in agile sprints, including hardware and software integration.",
+      "Built two prototypes, a 3D packing tool projected to save about $8,700 a month and a scanner that reads batch numbers on inventory with no barcode. Presented both to senior management. Ran several projects at once in agile sprints, including hardware and software integration.",
   },
 ];
 

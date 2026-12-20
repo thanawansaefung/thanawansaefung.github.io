@@ -160,10 +160,11 @@ function workRow(p, i) {
   const prev = ordered[i - 1];
   const newYear = !prev || prev.year !== p.year;
   const badge = p.status === "In progress" ? `<span class="badge">In progress</span>` : "";
-  return `<li class="work-row${newYear ? " new-year" : ""}">
+  return `<li class="work-row${newYear ? " new-year" : ""}${p.featured ? " is-featured" : ""}">
             <p class="work-year"${newYear ? "" : ' aria-hidden="true"'}>${esc(p.year)}</p>
             <div class="work-ico">${icons[p.icon]}</div>
-            <div class="work-name">
+            <div class="work-name">${p.featured ? `
+              <p class="work-flag">Featured project</p>` : ""}
               <h3><a href="work/${p.slug}.html">${esc(p.homeTitle)}</a></h3>
               ${metaLine([p.where, p.when], "meta", 1)}
               ${badge}
@@ -222,7 +223,7 @@ ${header(root, true)}
 
   <section id="work" class="section" aria-labelledby="work-title">
     <div class="wrap">
-      ${sectionHead("work-title", "Projects", "Newest first. Each one opens a full case with a small model you can try.")}
+      ${sectionHead("work-title", "Projects", "Newest first. Each one opens a full case, and most include a small model you can try.")}
       <ul class="work-list">
           ${ordered.map(workRow).join("\n          ")}
       </ul>
@@ -284,7 +285,7 @@ ${scripts(root, ["margin", "icons"])}
 function sectionHtml(s) {
   const parts = [];
   if (s.body) parts.push(...s.body.map((p) => `<p>${esc(p)}</p>`));
-  if (s.list) parts.push(`<ul class="did">${s.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`);
+  if (s.list) parts.push(`<div class="did">${s.list.map((i) => `<p>${esc(i)}</p>`).join("")}</div>`);
   if (s.result) {
     // A result line leads a Result section, and closes any other section.
     const r = `<p class="result">${esc(s.result)}</p>`;
@@ -330,12 +331,16 @@ ${header(root, false)}
     </div>
   </div>
 
-  <div class="wrap case-body">${p.sections.map(sectionHtml).join("")}
+  ${p.model === "study" ? `<div class="wrap case-model case-model-top">
+${models.study()}
   </div>
 
+  ` : ""}<div class="wrap case-body">${p.sections.map(sectionHtml).join("")}
+  </div>
+${p.model === "study" ? "" : `
   <div class="wrap case-model">
 ${models[p.model]()}
-  </div>
+  </div>`}
 
   <div class="wrap">
     <div class="next">
@@ -347,7 +352,7 @@ ${models[p.model]()}
 
 ${contactBand(root)}
 ${footer(root)}
-${scripts(root, ["site", p.model])}
+${scripts(root, p.model === "study" ? ["site"] : ["site", p.model])}
 </body>
 </html>
 `;

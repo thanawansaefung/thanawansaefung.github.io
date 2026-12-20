@@ -9,8 +9,6 @@
   var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function play(chart) {
-    chart.setAttribute('data-anim', 'idle');
-    void chart.offsetWidth;                      // restart the animation if it already ran
     chart.setAttribute('data-anim', 'play');
   }
 
@@ -56,11 +54,4 @@
       bar.addEventListener('blur', hide);
     });
   });
-
-  /* ----- replay button on the case page ----- */
-  var replay = document.getElementById('m-replay');
-  if (replay && !reduced) {
-    replay.hidden = false;
-    replay.addEventListener('click', function () { play(document.getElementById('m-case')); });
-  }
 })();

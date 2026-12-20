@@ -2,7 +2,7 @@
 
 This is the code for my portfolio site at https://thanawansaefung.github.io
 
-I'm a final-year Industrial Systems Engineering student at NUS with a diploma in Computer Engineering. The home page opens with a chart of how the monthly margin for the Thailand region grew while I worked at SourceSage. Below it are six projects from my internships, a hackathon and my coursework, newest first. Each project page has a small model you can run, like a container packing rule and a distribution fitting tool.
+I'm a final-year Industrial Systems Engineering student at NUS with a diploma in Computer Engineering. The home page opens with a chart of how the monthly margin for the Thailand region grew while I worked at SourceSage. Below it are seven projects, led by my dissertation, from my internships, a hackathon and my coursework, newest first. Each project page has a small model you can run, like a container packing rule and a distribution fitting tool.
 
 ## How it's built
 
@@ -14,7 +14,8 @@ src/templates.mjs   page layouts
 src/models.mjs      markup for the interactive models and the margin chart
 src/icons.mjs       the small animated drawing for each project
 src/assets/css/     styles, including the chart and icon motion
-src/assets/js/      margin.js (chart), icons.js (icons on touch screens), one file per model
+src/assets/js/      margin.js (chart), icons.js (icons on touch screens), one file per model.
+                    The dissertation page has a static study diagram with no script
 src/assets/         also fonts and images
 docs/               the built site
 ```
@@ -33,7 +34,7 @@ The margin chart grows once when it comes into view. Each project icon plays onc
 
 ## A note on the numbers
 
-The margin chart shows multiples only, never amounts. Each bar is a month's margin divided by the region's average month from Oct 2025 to Apr 2026, before I joined. The models on the project pages are simplified versions written for this site. They use made-up numbers, and each page says so. The real figures on the site are the margin multiples, the purchase order numbers, the projected savings of the packing prototype and the printing simulation result, and all of them come from the actual projects.
+The margin chart shows multiples only, never amounts. Each bar is a month's margin divided by the region's average month from Oct 2025 to Apr 2026, before I joined. The models on the project pages are simplified versions written for this site. They use made-up numbers, and each page says so. The dissertation model only shows how a difference-in-differences comparison works. It has no study data and no results. The real figures on the site are the margin multiples, the purchase order numbers, the projected savings of the packing prototype and the printing simulation result, and all of them come from the actual projects.
 
 ## Share image
 

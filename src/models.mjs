@@ -1,6 +1,6 @@
 // The HTML for each working model. The behaviour is in src/assets/js/<name>.js.
 
-import { margin } from "./content.mjs";
+import { margin, projects } from "./content.mjs";
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -64,23 +64,56 @@ export function marginChart(id) {
           </div>`;
 }
 
+
 export const models = {
-  margin: () => `    <div class="ba-block">
-      <p class="ba-title">Orders from the client, before and after the training</p>
-      <p class="ba"><span class="sr-only">Before the training, </span><span class="ba-num"><b>1 or 2</b> a fortnight</span><span class="ba-arrow" aria-hidden="true"></span><span class="sr-only">and after the training, </span><span class="ba-num is-after"><b>5 or 6</b> a week</span></p>
-    </div>
-    <figure class="model" aria-labelledby="m-title">
+  margin: () => `    <figure class="model" aria-labelledby="m-title">
       <div class="model-top">
         <div>
           <h2 id="m-title">${esc(margin.title)}</h2>
           <p class="model-sub">${esc(margin.sub)}</p>
         </div>
-        <button class="btn btn-quiet" id="m-replay" type="button" hidden>Play it again</button>
       </div>
       <div class="sheet pad">
         ${marginChart("m-case")}
       </div>
       <figcaption class="model-note"><span class="note-text">${esc(margin.note)} Point at a bar or tab to it to see the month and my role.</span></figcaption>
+    </figure>`,
+
+  study: () => `    <figure class="model study" aria-labelledby="m-title">
+      <div class="model-top">
+        <div>
+          <h2 id="m-title">Progress</h2>
+          <p class="model-sub">Five steps from research design to results</p>
+        </div>
+      </div>
+      <ol class="flow">
+        <li class="flow-item is-done">
+          <div class="flow-top"><span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13l2 2 4-4"/></svg></span><span class="flow-status s-done">Done</span></div>
+          <h3><span class="flow-n">1</span> Research design</h3>
+          <p>Question, hypotheses and method set.</p>
+        </li>
+        <li class="flow-item is-now">
+          <div class="flow-top"><span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span><span class="flow-status s-now">In progress</span></div>
+          <h3><span class="flow-n">2</span> Patent dataset</h3>
+          <p>IT patents from US-listed firms, 2017 to 2024. Team size is inventors per patent.</p>
+        </li>
+        <li class="flow-item is-now">
+          <div class="flow-top"><span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.3"/></svg></span><span class="flow-status s-now">In progress</span></div>
+          <h3><span class="flow-n">3</span> AI exposure scores</h3>
+          <p>Abstracts matched to task-level AI ratings. Field scores fixed from 2017 to 2021.</p>
+        </li>
+        <li class="flow-item is-next">
+          <div class="flow-top"><span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="9" width="4" height="11" rx="0.5"/><rect x="15" y="13" width="4" height="7" rx="0.5"/><path d="M12 5v15" stroke-dasharray="1.5 2.5"/></svg></span><span class="flow-status s-next">Next semester</span></div>
+          <h3><span class="flow-n">4</span> Before and after 2023</h3>
+          <p>Team size in high and low exposure fields, compared.</p>
+        </li>
+        <li class="flow-item is-next">
+          <div class="flow-top"><span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="flow-status s-next">Next semester</span></div>
+          <h3><span class="flow-n">5</span> Robustness checks</h3>
+          <p>Event study, log and Poisson models, moderators.</p>
+        </li>
+      </ol>
+      <figcaption class="model-note"><span class="note-text">Steps marked in progress or next semester have no results yet.</span></figcaption>
     </figure>`,
 
   packing: () => `    <figure class="model" aria-labelledby="m-title">
